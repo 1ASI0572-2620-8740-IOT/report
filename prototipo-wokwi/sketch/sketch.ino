@@ -137,6 +137,7 @@ WiFiClient edgePlain;
 EdgeTlsClient edgeSecure;
 HTTPClient edgeHttp;
 String wifiSsid="Wokwi-GUEST",wifiPassword,serialLine,pendingMeasurement,bootId;
+String remoteStopStamp;
 String ntpServerAddress;
 String activeId,activeType;
 int activeSlot=-1,appliedVersion=0;
@@ -359,9 +360,10 @@ void flushResults(){
 void execute(JsonDocument& c){
   String id=c["commandId"].as<String>(),type=c["type"].as<String>();time_t expires=isoTime(c["expiresAt"].as<String>());
   bool safety=type=="CLOSE_VALVE" || type=="EMERGENCY_STOP";
+  bool reset=type=="RESET_EMERGENCY";
   if(c["deviceId"].as<String>()!=deviceId || c["organizationId"].as<String>()!=organizationId || id.isEmpty() || id.length()>128 || expires<=time(nullptr)
       || !c["executionNumber"].is<int>() || !c["configurationVersion"].is<int>() || c["configurationVersion"].as<int>()!=appliedVersion)return;
-  if(type!="CORRECT" && type!="OPEN_VALVE" && !safety)return;
+  if(type!="CORRECT" && type!="OPEN_VALVE" && !safety && !reset)return;
   String canonical;serializeJson(c,canonical);String signature=digest(canonical);int freeSlot=-1;
   for(int i=0;i<SLOTS;i++){
     String saved=journal.getString(slotKey(i).c_str(),"");
@@ -373,6 +375,16 @@ void execute(JsonDocument& c){
     }
     if(freeSlot<0 && old["phase"].as<String>()=="DONE" && old["sent"].as<bool>())freeSlot=i;
   }
+  if(type=="EMERGENCY_STOP" && remoteStopStamp!=("-"+id)){
+    safeOutputs();remoteStopped=true;
+    if(remoteStopStamp!=id){
+      if(!nvsReady || journal.putString("remoteStop",id)!=id.length()){
+        nvsReady=false;alarms();return; // Keep the latch engaged if storage fails.
+      }
+      remoteStopStamp=id;
+    }
+    alarms();
+  }
   if(!nvsReady || freeSlot<0){if(safety)safeOutputs();Serial.println("Sin espacio de deduplicacion; no se autoriza una nueva apertura/correccion.");return;}
   if(safety && activeSlot>=0){safeOutputs();finishActive("FAILED","Actuacion interrumpida por orden de cierre/emergencia.");}
   if(!safety && activeSlot>=0)return;
@@ -380,8 +392,21 @@ void execute(JsonDocument& c){
   record["executionNumber"]=c["executionNumber"].as<int>();record["phase"]="STARTED";record["sent"]=false;
   if(!writeSlot(freeSlot,record)){safeOutputs();return;}
   activeSlot=freeSlot;activeId=id;activeType=type;activeExpires=(uint32_t)expires;
-  if(safety){safeOutputs();if(type=="EMERGENCY_STOP")remoteStopped=true;finishActive("COMPLETED","Cierre ordenado/representado a 180 grados; no hay medicion de caudal.");alarms();return;}
-  if(localLock || sensorFault || !pwmReady || digitalRead(EMERGENCY_PIN)==LOW || millis()-lastControl>CONTROL_GRACE_MS){
+  if(safety){safeOutputs();finishActive("COMPLETED","Cierre ordenado/representado a 180 grados; no hay medicion de caudal.");alarms();return;}
+  if(reset){
+    String stopId=c["payload"]["stopCommandId"].as<String>(), cleared="-"+stopId;
+    if(stopId.isEmpty() || valveOpen || correcting || !pwmReady || digitalRead(EMERGENCY_PIN)==LOW ||
+        (remoteStopStamp!=stopId && remoteStopStamp!=cleared)){
+      finishActive("REJECTED","Restablecimiento no corresponde al bloqueo remoto vigente.");return;
+    }
+    safeOutputs();
+    if(remoteStopStamp!=cleared && journal.putString("remoteStop",cleared)!=cleared.length()){
+      finishActive("FAILED","No se pudo guardar el restablecimiento; se mantiene el bloqueo.");return;
+    }
+    remoteStopStamp=cleared;remoteStopped=false;
+    finishActive("COMPLETED","Bloqueo remoto restablecido; valvula permanece cerrada.");alarms();return;
+  }
+  if(localLock || remoteStopped || sensorFault || !pwmReady || digitalRead(EMERGENCY_PIN)==LOW || millis()-lastControl>CONTROL_GRACE_MS){
     safeOutputs();finishActive("REJECTED","Bloqueo local, sensor/PWM o comunicacion no validos.");return;
   }
   JsonVariantConst durationValue=c["payload"]["durationMs"];
@@ -389,7 +414,6 @@ void execute(JsonDocument& c){
   bool release=type=="OPEN_VALVE";
   if((release && (duration<RELEASE_MIN_MS || duration>RELEASE_MAX_MS)) ||
       (!release && (duration<1 || duration>5000))){finishActive("REJECTED","Duracion fuera de rango para la orden.");return;}
-  remoteStopped=false;
   if(type=="OPEN_VALVE"){
     openValveFor(duration);
     char evidence[150];snprintf(evidence,sizeof(evidence),"Apertura ordenada a 135 grados; cierre local en hasta %lu ms, sin medicion de flujo.",(unsigned long)duration);
@@ -489,7 +513,7 @@ void input(){
     else if(command=="e")localStop();
     else if(command=="r" && digitalRead(EMERGENCY_PIN)==HIGH){localLock=false;alarms();Serial.println("Bloqueo local retirado; el backend conserva su estado.");}
     else if(command=="bench"){localStop();benchMode=true;benchGuard.store(true);identityReady=false;Serial.println("BANCO AISLADO. Soltar rojo y usar r; c=LED, v=servo. Sin autorizacion del producto.");}
-    else if(benchMode && !sensorFault && !localLock && pwmReady){
+    else if(benchMode && !sensorFault && !localLock && !remoteStopped && pwmReady){
       if(command=="c"){correcting=true;correctionStarted=millis();correctionDeadline.store(correctionStarted+5000);requestedCorrection.store(true);}
       if(command=="v"){openValveFor(5000);} // Short isolated bench movement, not a product release.
     }
@@ -507,6 +531,10 @@ void setup(){
   valve.write(VALVE_CLOSED_ANGLE);
   if(pwmReady && xTaskCreate(hardwareWatchdog,"hydroguard-safety",3072,nullptr,2,nullptr)!=pdPASS)pwmReady=false;
   sensors.begin();sensors.setResolution(12);nvsReady=journal.begin("hydroguard",false);
+  if(nvsReady){
+    remoteStopStamp=journal.getString("remoteStop","");
+    remoteStopped=!remoteStopStamp.isEmpty() && !remoteStopStamp.startsWith("-");
+  }
   char id[24];snprintf(id,sizeof(id),"%08lx%08lx",(unsigned long)esp_random(),(unsigned long)esp_random());bootId=id;
   WiFi.mode(WIFI_STA);WiFi.begin(wifiSsid.c_str(),wifiPassword.c_str());alarms();
   Serial.println("HydroGuard: salidas cerradas. Pegue configuracion JSON por Serial; credenciales solo en RAM.");
