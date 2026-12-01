@@ -153,10 +153,11 @@ int diagnosticLeds(){
     | (digitalRead(ALARM_LED_PIN)==HIGH?4:0);
 }
 uint32_t sequence=0,lastSample=0,lastPoll=0,lastHeartbeat=0,lastConfig=0,lastAuth=0,lastControl=0;
-uint32_t valveOpened=0,correctionStarted=0,correctionDuration=5000,activeExpires=0;
+uint32_t correctionStarted=0,correctionDuration=5000,activeExpires=0;
 uint32_t lastWifiAttempt=0,lastGreenChange=0;
 int previousGreen=HIGH,stableGreen=HIGH;
 constexpr int VALVE_CLOSED_ANGLE=180, VALVE_OPEN_ANGLE=135;
+constexpr uint32_t RELEASE_MIN_MS=30000, RELEASE_MAX_MS=300000;
 std::atomic<int> requestedAngle{VALVE_CLOSED_ANGLE};
 std::atomic<bool> requestedCorrection{false},watchdogTrip{false},benchGuard{false};
 std::atomic<uint32_t> openDeadline{0},correctionDeadline{0},controlSeen{0};
@@ -175,6 +176,11 @@ time_t isoTime(const String& value){
 void alarms(){digitalWrite(ALARM_LED_PIN,localLock || remoteStopped || sensorFault || !pwmReady);}
 void closeValve(){requestedAngle.store(VALVE_CLOSED_ANGLE);valveOpen=false;}
 void safeOutputs(){closeValve();correcting=false;requestedCorrection.store(false);}
+void openValveFor(uint32_t duration){
+  openDeadline.store(millis()+duration);
+  requestedAngle.store(VALVE_OPEN_ANGLE);
+  valveOpen=true;
+}
 // Independent GPIO/PWM watchdog: HTTP/TLS timeouts cannot postpone the local close.
 // This task is the only writer to Servo PWM after setup.
 void hardwareWatchdog(void*){
@@ -374,15 +380,20 @@ void execute(JsonDocument& c){
   record["executionNumber"]=c["executionNumber"].as<int>();record["phase"]="STARTED";record["sent"]=false;
   if(!writeSlot(freeSlot,record)){safeOutputs();return;}
   activeSlot=freeSlot;activeId=id;activeType=type;activeExpires=(uint32_t)expires;
-  if(safety){safeOutputs();remoteStopped=type=="EMERGENCY_STOP";finishActive("COMPLETED","Cierre ordenado/representado a 180 grados; no hay medicion de caudal.");alarms();return;}
+  if(safety){safeOutputs();if(type=="EMERGENCY_STOP")remoteStopped=true;finishActive("COMPLETED","Cierre ordenado/representado a 180 grados; no hay medicion de caudal.");alarms();return;}
   if(localLock || sensorFault || !pwmReady || digitalRead(EMERGENCY_PIN)==LOW || millis()-lastControl>CONTROL_GRACE_MS){
     safeOutputs();finishActive("REJECTED","Bloqueo local, sensor/PWM o comunicacion no validos.");return;
   }
-  remoteStopped=false;uint32_t duration=c["payload"]["durationMs"] | 0;
-  if(duration<1 || duration>5000){finishActive("REJECTED","Duracion fuera del perfil demostrativo.");return;}
+  JsonVariantConst durationValue=c["payload"]["durationMs"];
+  uint32_t duration=durationValue.is<uint32_t>()?durationValue.as<uint32_t>():0;
+  bool release=type=="OPEN_VALVE";
+  if((release && (duration<RELEASE_MIN_MS || duration>RELEASE_MAX_MS)) ||
+      (!release && (duration<1 || duration>5000))){finishActive("REJECTED","Duracion fuera de rango para la orden.");return;}
+  remoteStopped=false;
   if(type=="OPEN_VALVE"){
-    valveOpened=millis();openDeadline.store(valveOpened+5000);requestedAngle.store(VALVE_OPEN_ANGLE);valveOpen=true;
-    finishActive("COMPLETED","Apertura ordenada/representada a 135 grados; cierre local maximo 5 s, sin medicion de flujo.");
+    openValveFor(duration);
+    char evidence[150];snprintf(evidence,sizeof(evidence),"Apertura ordenada a 135 grados; cierre local en hasta %lu ms, sin medicion de flujo.",(unsigned long)duration);
+    finishActive("COMPLETED",evidence);
   }else {
     correcting=true;correctionStarted=millis();correctionDuration=duration;
     correctionDeadline.store(correctionStarted+duration);requestedCorrection.store(true);
@@ -480,7 +491,7 @@ void input(){
     else if(command=="bench"){localStop();benchMode=true;benchGuard.store(true);identityReady=false;Serial.println("BANCO AISLADO. Soltar rojo y usar r; c=LED, v=servo. Sin autorizacion del producto.");}
     else if(benchMode && !sensorFault && !localLock && pwmReady){
       if(command=="c"){correcting=true;correctionStarted=millis();correctionDeadline.store(correctionStarted+5000);requestedCorrection.store(true);}
-      if(command=="v"){valveOpened=millis();openDeadline.store(valveOpened+5000);requestedAngle.store(VALVE_OPEN_ANGLE);valveOpen=true;}
+      if(command=="v"){openValveFor(5000);} // Short isolated bench movement, not a product release.
     }
   }
 }
@@ -509,7 +520,7 @@ void loop(){
   int green=digitalRead(CONFIRM_PIN);if(green!=previousGreen){previousGreen=green;lastGreenChange=millis();}
   if(green!=stableGreen && millis()-lastGreenChange>=40){stableGreen=green;if(stableGreen==LOW && correcting){if(activeSlot>=0)confirmCorrection();else {correcting=false;requestedCorrection.store(false);}}}
   if(correcting && millis()-correctionStarted>=correctionDuration){correcting=false;requestedCorrection.store(false);if(activeSlot>=0)finishActive("COMPLETED","Pulso LED correctivo finalizado; intervencion representada, no acredita conformidad.");}
-  if(valveOpen && millis()-valveOpened>=5000)closeValve();
+  if(valveOpen && (int32_t)(millis()-openDeadline.load())>=0)closeValve();
   if(activeSlot>=0 && clockReady() && (uint32_t)time(nullptr)>=activeExpires){safeOutputs();finishActive("FAILED","Orden vencida: salidas cerradas.");}
   if(!benchMode && (correcting || valveOpen) && (WiFi.status()!=WL_CONNECTED || millis()-lastControl>CONTROL_GRACE_MS)){safeOutputs();if(activeSlot>=0 && clockReady())finishActive("FAILED","Perdida de comunicacion de control: cierre local seguro.");}
   networkStep();alarms();delay(5);
