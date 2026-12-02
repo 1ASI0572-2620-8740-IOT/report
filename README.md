@@ -6452,15 +6452,11 @@ El registro de entrevistas documentará las sesiones realizadas con representant
 
 Las grabaciones se publicarán mediante Microsoft Stream o Clipchamp, según las indicaciones del curso. El entregable audiovisual debe consolidar las entrevistas en un video MP4, identificando en cada intervención al entrevistado, el segmento y la fecha. El enlace individual registrado a continuación es evidencia de la sesión; su inclusión y ubicación en el video compilado quedan pendientes.
 
-**Resumen del registro de entrevistas**
-
-Las fichas restantes mantienen los mismos datos y evidencias: registrar el enlace de cada sesión, la captura y un resumen de las observaciones; completar fecha, duración e intervalo en el video compilado cuando estén confirmados.
-
-| Entrevista | Segmento objetivo | Entrevistado | Fecha | Inicio en video | Duración | Estado |
+| Entrevista | Segmento objetivo | Entrevistado | Fecha | Inicio registrado | Duración | Estado |
 |:--|:--|:--|:--|:--|:--|:--|
 | EV-T01 | Industria textil | David Ramírez | 14/11/2026 | 0:02 | 4::41 | Realizada |
 | EV-T02 | Industria textil | Oscar Antayhua Castillo | 14/11/2026 | 00:00 | 04:58 | Realizada |
-| EV-T03 | Industria textil | Pendiente | Pendiente | Pendiente | Pendiente | Por realizar |
+| EV-T03 | Industria textil | Gabriel Gordon | 2/12/2026 | 00:00 | 04:55 | Realizada |
 | EV-H01 | Producción hidropónica | Diego Alonso | 14/11/2026 | 0:00 | 3:30 | Realizada |
 | EV-H02 | Producción hidropónica | Pendiente | Pendiente | Pendiente | Pendiente | Por realizar |
 | EV-H03 | Producción hidropónica | Pendiente | Pendiente | Pendiente | Pendiente | Por realizar |
@@ -6525,18 +6521,29 @@ Las opiniones corresponden a la percepción del participante durante la sesión;
 
 | Campo | Información |
 |:--|:--|
-| Nombre y apellidos | Pendiente de registrar |
-| Edad | Pendiente |
-| Distrito | Pendiente |
-| Ocupación o relación con el sector textil | Pendiente |
-| Fecha de entrevista | Pendiente |
-| URL del video (Microsoft Stream/Clipchamp) | Pendiente |
-| Inicio de la entrevista en el video | Pendiente (hh:mm:ss) |
-| Duración | Pendiente (hh:mm:ss) |
+| Nombre y apellidos | Gabriel Gordon |
+| Edad | 21 |
+| Distrito | San Miguel |
+|Entrevistador| Hector Rios|
+| Ocupación o relación con el sector textil | Operador de planta textil |
+| Fecha de entrevista | 2/12/2026 |
+| URL del video (Microsoft Stream/Clipchamp) | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQB-OATM1CVQSrsj0JLezE6SAQEDjXp-GdGHZak3h3NKH30?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2DIVNZ |
+| Inicio de la entrevista en el video individual | 00:00 |
+| Duración | 04:55 |
 
-**Captura de la entrevista:** Pendiente de insertar.
+**Captura de la entrevista:**
 
-**Resumen descriptivo:** Pendiente de redactar después de la entrevista, considerando la experiencia de uso, la utilidad operativa del prototipo y las oportunidades de mejora.
+![Gabriel Gordon durante la validación de la Landing Page](assets/validation-interviews/ev-t03-gabriel-gordon.jpg)
+
+**Resumen descriptivo:** Gabriel Gordon revisó la Landing Page y la aplicación web y observó un video del prototipo físico. La aplicación móvil se había mostrado previamente; esta grabación no acredita por sí sola su interacción con ella.
+
+- **Landing Page (00:00–01:31):** comprendió que HydroGuard busca ayudar a verificar la calidad del agua antes de liberarla y consideró clara la explicación del propósito y funcionamiento.
+- **Aplicación web (01:31–02:54):** encontró fácilmente las mediciones de pH y temperatura en telemetría y valoró la organización de la información. Indicó que las alertas ayudan a reconocer problemas y orientar las acciones según la configuración.
+- **Historial (01:31–02:54):** consideró útil consultar mediciones, tratamientos y liberaciones para identificar cuándo ocurrió una incidencia y qué acciones se realizaron.
+- **Prototipo físico (02:54–03:49):** consideró confiable el proceso observado y valoró la evaluación previa a la liberación y la opción de emergencia. Recomendó comprobar periódicamente la calibración de los sensores y el funcionamiento de la válvula.
+- **Utilidad y mejoras (03:49–04:31):** estimó que el mecanismo ayudaría a reducir la supervisión manual y evitar liberaciones fuera de las condiciones previstas. Sugirió hacer más visible el parámetro que genera una alerta y facilitar la revisión de cada proceso en el historial.
+
+Los intervalos corresponden al resumen de la grabación individual proporcionado por el equipo; su ubicación en el video compilado queda pendiente de confirmar. Las opiniones representan la percepción del participante y no constituyen una validación técnica independiente de la precisión de los sensores ni de la actuación física de la válvula.
 
 **Entrevistas del Segmento Objetivo 2: Producción Hidropónica**
 
@@ -6546,7 +6553,7 @@ Las opiniones corresponden a la percepción del participante durante la sesión;
 |:--|:--|
 | Nombre y apellidos | Diego Alonso Quispe Flores |
 | Edad | 25 |
-| Distrito | Pendiente de registrar |
+| Distrito | San Miguel |
 | Ocupación o relación con la hidroponía | Supervisor de una planta hidropónica |
 | Fecha de entrevista | 14/11/2026 |
 | URL del video (Microsoft Stream/Clipchamp) | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202220294_upc_edu_pe/IQCZydJA45IGTrlP8X2-qTFAAb1a_-18Utvj74RFmLsSXUY?e=51KTsg&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
