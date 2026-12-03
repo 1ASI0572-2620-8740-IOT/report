@@ -6451,6 +6451,15 @@ El incremento documentado para Sprint 3 consolidó los servicios persistentes de
 | Web administrativa | develop | `486b9ca` | `fix(configuration): display superseded published versions` | — | 2026-11-05 | Visualización de versiones publicadas sustituidas en configuración. |
 | Web administrativa | develop | `6c3d86c` | `chore(repo): keep internal frontend guide local` | — | 2026-11-05 | Guía interna del frontend mantenida localmente. |
 | Web administrativa | develop | `0bde7ee` | `docs: update test and guides docs` | — | 2026-10-25 | Actualización de documentación de pruebas y guías. |
+| Edge | develop | `ed73b82` | `test(edge): verify valve release duration forwarding` | — | 2026-11-30 | Prueba de reenvío de duración de liberación de válvula en el Edge. |
+| Edge | develop | `51743da` | `test(edge): verify bounded token clock skew and history preservation` | — | 2026-11-11 | Prueba de sesgo de reloj del token acotado y preservación del historial. |
+| Edge | develop | `cde7f54` | `fix(edge): log command confirmation rejection status and verify academic acknowledgements` | — | 2026-11-11 | Registro de estado de rechazo de confirmación de comandos y verificación de confirmaciones académicas. |
+| Edge | develop | `93d5a14` | `fix: time to recive data` | — | 2026-11-10 | Corrección del tiempo de recepción de datos en el Edge. |
+| Edge | develop | `fad4a46` | `docs(edge): document setup contracts and physical device integration` | — | 2026-11-05 | Documentación de contratos de configuración e integración con dispositivos físicos. |
+| Edge | develop | `571e1e1` | `test(edge): cover identity isolation retries and HTTP transport` | — | 2026-11-05 | Pruebas de reintentos de aislamiento de identidad y transporte HTTP. |
+| Edge | develop | `3faceb2` | `feat(edge): implement telemetry commands and durable synchronization` | — | 2026-11-05 | Implementación de comandos de telemetría y sincronización duradera en el Edge. |
+| Edge | develop | `f0aef3f` | `feat(identity): authenticate devices with backend managed sessions` | — | 2026-11-05 | Autenticación de dispositivos con sesiones gestionadas por el backend. |
+| Edge | develop | `be9836e` | `chore(edge): initialize runtime configuration and durable storage` | — | 2026-11-05 | Inicialización de configuración de runtime y almacenamiento duradero en el Edge. |
 
 Los cambios de código están integrados en `develop`. Sus verificaciones se registran en [Testing Suite Evidence](#6235-testing-suite-evidence-for-sprint-review). La integración en la rama no acredita por sí sola un despliegue actualizado ni una prueba de extremo a extremo con el backend y PostgreSQL.
 
