@@ -6442,6 +6442,15 @@ El incremento documentado para Sprint 3 consolidó los servicios persistentes de
 | Móvil del Operario | develop | `e61d7c7` | `chore: require provider preflight before delegation` | — | 2026-10-20 | Requerimiento de preflight del proveedor antes de delegación. |
 | Móvil del Operario | develop | `ff335e3` | `chore: add Flutter architecture dependencies` | — | 2026-10-20 | Dependencias de arquitectura de Flutter añadidas. |
 | Móvil del Operario | develop | `4ebdac2` | `chore: initialize Flutter project and agent ecosystem` | — | 2026-10-20 | Inicialización del proyecto Flutter y ecosistema de agentes. |
+| Web administrativa | develop | `820b9b6` | `feat(configuration): edit group and reservoir descriptions` | — | 2026-11-27 | Edición de descripciones de grupos y reservorios en la web administrativa. |
+| Web administrativa | develop | `b010cb1` | `test(configuration): mirror and verify device description updates in mock API` | — | 2026-11-12 | Pruebas que reflejan y verifican actualizaciones de descripción de dispositivo en Mock API. |
+| Web administrativa | develop | `b60f560` | `feat(configuration): add device alias and model editing` | — | 2026-11-12 | Formulario de edición de alias y modelo de dispositivo en el detalle. |
+| Web administrativa | develop | `2c0b09e` | `docs(frontend): document local backend integration and manual flow` | — | 2026-11-05 | Documentación de integración local con backend y flujo manual. |
+| Web administrativa | develop | `1a1e434` | `fix(network): route local admin requests to backend gateway` | — | 2026-11-05 | Ruteo de peticiones locales del admin hacia el gateway del backend. |
+| Web administrativa | develop | `0ff1364` | `fix(treatment): display backend preparation state` | — | 2026-11-05 | Visualización del estado de preparación del backend en tratamiento. |
+| Web administrativa | develop | `486b9ca` | `fix(configuration): display superseded published versions` | — | 2026-11-05 | Visualización de versiones publicadas sustituidas en configuración. |
+| Web administrativa | develop | `6c3d86c` | `chore(repo): keep internal frontend guide local` | — | 2026-11-05 | Guía interna del frontend mantenida localmente. |
+| Web administrativa | develop | `0bde7ee` | `docs: update test and guides docs` | — | 2026-10-25 | Actualización de documentación de pruebas y guías. |
 
 Los cambios de código están integrados en `develop`. Sus verificaciones se registran en [Testing Suite Evidence](#6235-testing-suite-evidence-for-sprint-review). La integración en la rama no acredita por sí sola un despliegue actualizado ni una prueba de extremo a extremo con el backend y PostgreSQL.
 
