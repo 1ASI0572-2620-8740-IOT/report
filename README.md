@@ -6626,194 +6626,109 @@ Los resultados se utilizarán para contrastar las hipótesis del proyecto y prio
 
 #### 6.3.3. Evaluaciones según heurísticas
 
-##### 6.3.3.1. Identificación de la auditoría
+##### 6.3.3.1. Identificación y alcance
 
-La presente sección documenta la **auditoría heurística independiente del proyecto IceTrack**, desarrollado por la startup **Frostshield**, como parte de la revisión académica de soluciones IoT. El objeto de análisis es **IceTrack**. Se recoge la auditoría original realizada el **13 de noviembre de 2026** y su **revisión diferencial del 14 de noviembre de 2026**, con el propósito de identificar problemas de usabilidad, accesibilidad y coherencia entre el estado representado en la interfaz y el comportamiento de los componentes IoT.
+Evaluación externa de **IceTrack (Frostshield)** con fecha de corte **2 de diciembre de 2026, hora de Lima**. Se compararon las revisiones de la auditoría del 14 de noviembre con las ramas indicadas. La auditoría original del 13 de noviembre y su revisión diferencial del 14 de noviembre se atribuyen a Andrea Santur Tello, en el curso Desarrollo de Soluciones IoT de la UPC. Se inspeccionaron los contratos y el código de los ocho repositorios, se ejecutó la aplicación web y la landing en Chromium, se ejecutaron pruebas de widgets en Flutter y se probó Edge con SQLite en memoria. Las capturas corresponden a las aplicaciones ejecutadas en el entorno de auditoría. La interfaz web autenticada utilizó respuestas de prueba y telemetría sintética. Flutter se ejecutó con un arnés local de widgets, Firebase simulado y sin conexión a la plataforma.
 
-| Campo | Descripción |
-|:--|:--|
-| Proyecto evaluado | IceTrack |
-| Startup | Frostshield |
-| Curso | Desarrollo de Soluciones IoT — UPC |
-| Tipo de evaluación | Auditoría heurística de código e interfaces, con pruebas locales y revisión diferencial |
-| Auditor | Andrea Santur Tello  |
-| Participantes o clientes | No se reportan participantes en la auditoría; las entrevistas de HydroGuard se documentan por separado |
-| Auditoría original | 13/11/2026 (22:05–22:27, hora de Lima) |
-| Revisión diferencial | 14/11/2026 |
-| Referentes | Diez heurísticas de Jakob Nielsen; criterios pertinentes de WCAG 2.2 AA; coherencia de los estados IoT |
-| Componentes analizados | Landing Page, plataforma web, aplicación móvil, servicio Edge y documentación; backend y firmware como referencias de alcance |
-| Alcance de la evidencia | Código y pruebas locales reportadas; sin entrevistas, pruebas físicas de sensores ni validación integral en producción |
+##### 6.3.3.2. Revisiones examinadas
 
-> **Nota de trazabilidad:** los documentos fuente `Auditoria-IceTrack-diferencial-14-11-2026.md` y `AV2-6.3.3-IceTrack-diferencial-14-11-2026.md` no están disponibles en los archivos recibidos para esta actualización. El contenido y los SHA descritos abajo se conservan del README actual, pero no pudieron contrastarse con esos originales ni repetirse las pruebas. Los SHA identifican revisiones de código; no demuestran qué versión está desplegada.
+| Repositorio | Rama y revisión | Commits adicionales | Cambios examinados |
+|:--|:--|--:|:--|
+| Report-IceTrack_Iot | `AV2` · [`f62a699`](https://github.com/IceTrack-IoT/Report-IceTrack_Iot/commit/f62a6996e870a7967fd603ff91167676f366a931) | 20 desde 5fb1e966; 25 desde cd21aa6 | Evidencia de Sprint 2 y videos. |
+| Frontend-IceTrack_IoT | `develop` · [`a565b0d`](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/commit/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953) | 8 | Calibración, política de puerta, búsqueda de direcciones y etiquetas del gráfico. |
+| Icetrack-mobile-app | `develop` · [`ffd4c03`](https://github.com/IceTrack-IoT/Icetrack-mobile-app/commit/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4) | 1 | Identificador del cliente OAuth; sin cambios de pantallas en ese commit. |
+| LandingPage-IceTrack_IoT | `master` · [`a33abf7`](https://github.com/IceTrack-IoT/LandingPage-IceTrack_IoT/commit/a33abf7c2d1b52a96698adf017bc6d1362414f45) | 1 | Videos de producto y equipo. |
+| icetrack-edge-service | `main` · [`306b974`](https://github.com/IceTrack-IoT/icetrack-edge-service/commit/306b974df91232afd155f57ccc3f01f71ab4ae9b) | 1 | Autorización de técnicos y consulta de estado del sitio. |
+| Platform-IceTrack_IoT | `master` · [`422861d`](https://github.com/IceTrack-IoT/Platform-IceTrack_IoT/commit/422861d69ec4a0e272fe2ab9d24d332c74d0ebf7) | 5 | Políticas de apertura y alertas de puerta y sonda. |
+| Embedded-App-IceTrack_IoT | `master` · [`0877597`](https://github.com/IceTrack-IoT/Embedded-App-IceTrack_IoT/commit/087759721cfc19b1d47e4d511324654cabe764b1) | 1 | Integración del sensor de luz y señalización local. |
+| Pruebas-Gherkin | `feature/gherkin-sprint-3` · [`af1201b`](https://github.com/IceTrack-IoT/Pruebas-Gherkin/commit/af1201b47bd233c0ed5f281462fa6ccfaf092c43) | 34 desde 1a9179a | Especificaciones de dirección, puerta, falla de sensor y calibración. |
 
-##### 6.3.3.2. Objetivo y alcance
+Para el informe externo, los 25 commits se cuentan desde `cd21aa6`; desde la punta auditada `5fb1e966`, son 20. Los escenarios Gherkin de Sprint 3 se usaron como criterios de aceptación, incluidos US50 y US52–US56.
 
-El objetivo fue analizar la **claridad de la navegación**, la **visibilidad y vigencia de las mediciones térmicas**, la **retroalimentación de los estados de operación y sincronización**, la **consistencia del idioma y de los flujos**, la **accesibilidad de los controles** y la **coherencia entre las lecturas de sensores y la información presentada**.
+##### 6.3.3.3. Método y severidad
 
-La auditoría original comprendió inspección de repositorios, revisión estática de código, compilación y ejecución local de interfaces Angular y Flutter Web, pruebas con datos sintéticos, automatización del navegador y una sonda del servicio Edge con una base SQLite temporal. En esa revisión se reportó la ejecución satisfactoria de **seis pruebas existentes de Edge**. 
+Se aplicó la [evaluación heurística de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) a flujos de monitoreo, alta y mantenimiento. Para accesibilidad se aplicaron los criterios pertinentes de [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). La escala considera frecuencia, impacto y persistencia. **0** corresponde a ausencia de problema, **1** a un problema cosmético, **2** a uno menor con recuperación, **3** a uno mayor que bloquea una tarea o puede inducir una decisión operativa incorrecta y **4** a uno crítico que exige una corrección inmediata.
 
-Los escenarios descritos en el informe se desarrollan por hallazgo en H01–H08. La documentación disponible no especifica una lista independiente de tareas realizadas por participantes ni acredita una evaluación sistemática de arquitectura de información o de principios de diseño inclusivo; estos aspectos quedan como brechas documentales, no como resultados negativos inferidos.
+##### 6.3.3.4. Defectos vigentes reproducidos
 
-**Fuera del alcance:** pruebas de aceptación con usuarios finales, evaluación mediante entrevistas, funcionamiento de sensores físicos y ESP32 en campo, certificación de rangos térmicos, ensayos completos de conectividad real, validación integral de backend en producción y acreditación global de cumplimiento WCAG 2.2 AA.
+**H02 — Una lectura atrasada conserva la etiqueta de conformidad.** Pantalla **Monitoring overview**. **Nielsen 1, visibilidad del estado del sistema. Severidad 3.** Con una lectura de 4 °C de 25 horas de antigüedad y una recepción reciente, la tarjeta muestra «Within threshold» en «Current temperatures» junto con «Reported yesterday». El backend evalúa la conectividad a partir de la llegada y `stateOf` usa esa conectividad junto con el valor térmico, sin comprobar la frescura de la medición. Una persona puede dar por conforme la cámara y posponer una inspección. Mostrar la última medición como valor histórico y cambiar el estado corriente a «Sin lectura reciente» al vencer un plazo explícito, también cuando llega un lote atrasado. [Clasificación del dashboard](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/monitoring/presentation/views/monitoring-dashboard/monitoring-dashboard.ts) · [Cálculo de conectividad](https://github.com/IceTrack-IoT/Platform-IceTrack_IoT/blob/422861d69ec4a0e272fe2ab9d24d332c74d0ebf7/src/main/java/pe/edu/upc/ice/track/platform/assets/domain/model/valueobjects/EquipmentConnectivity.java).
 
-##### 6.3.3.3. Repositorios y revisiones examinadas
+![Tarjeta de monitoreo con lectura antigua y estado dentro del umbral](assets/ice-track/auditoria-2026-12-02/h02-dashboard-lectura.png)
 
-| Artefacto | Revisión original del 13/11/2026 | Revisión diferencial del 14/11/2026 | Consideración |
-|:--|:--|:--|:--|
-| Informe `Report-IceTrack_Iot` | `main` — `004e51d225f04d5bb1138b9d5bca3176d9e85e4f` | `AV2` — de `cd21aa6` a `5fb1e966` (5 commits) | La versión nueva incorpora una evaluación de Edifika; sus seis observaciones no son hallazgos de IceTrack. |
-| Web `Frontend-IceTrack_IoT` | `master` — `adc3a6b4f36135e856c1c0d8de6ed6d82d3feecb` | `develop` — `ca8712e948bffe4cabf6784b348b68a459e00549` | Las pruebas originales de interfaz no representan automáticamente el comportamiento de `develop`. |
-| Móvil `Icetrack-mobile-app` | `main` — `82e06c265126c4d7dbff0935f0632a403ec02ff4` | `develop` — `15efe6aa771f757ff0460f3d50f84506b960c560` | Se reportan pruebas diferenciales para H05, H06 y H07. |
-| Edge `icetrack-edge-service` | `main` — `a9175a0eba1e20f5928214f4e27ad972bb1bd62e` | Mismo SHA reportado | Sin nueva prueba de hardware. |
-| Landing `LandingPage-IceTrack_IoT` | `master` — `dec31f56524007cf24811230235bfb6e0519dbfd` | Mismo SHA reportado | El hallazgo histórico de enlaces conserva el alcance original. |
-| Backend `Platform-IceTrack_IoT` | `master` — `0d4dc801dd5b17c39ca64a5b9e82303e1ad43129` | Sin revisión adicional reportada | Sin nueva prueba de extremo a extremo. |
-| Firmware `Embedded-App-IceTrack_IoT` | `master` — `038c0b5a40c801e78f992833346a26f1deecccc4` | Sin revisión adicional reportada | Sin ensayo con hardware. |
-| Pruebas `Pruebas-Gherkin` | `main` — `1a9179ac23c5246f32d5746974eefb8ca784f955` | Sin revisión adicional reportada | Las especificaciones no equivalen a ejecución de pruebas. |
+*Figura H02. Frontend `a565b0d`, compilación local. La cámara y su lectura de 25 horas proceden de respuestas sintéticas.*
 
+**H03 — El botón de descarga móvil no inicia una descarga.** Pantalla **Landing, llamada a la acción para técnicos**. **Nielsen 4, consistencia y estándares. Severidad 3.** Al activar el botón con Enter, Chromium cambia la URL a `/#`. El código declara `href="#"` y el visitante no obtiene un instalador ni una explicación de disponibilidad. La ruta de adquisición queda bloqueada desde esta página. Enlazar al canal oficial de distribución o mostrar la disponibilidad y un medio alternativo de acceso. El CTA web ya tiene un destino Vercel que respondió HTTP 200. [Destinos de los CTA](https://github.com/IceTrack-IoT/LandingPage-IceTrack_IoT/blob/a33abf7c2d1b52a96698adf017bc6d1362414f45/index.html).
 
+![Llamadas a la acción web y móvil de la landing](assets/ice-track/auditoria-2026-12-02/h03-landing-cta.png)
 
-##### 6.3.3.4. Método de evaluación y escala de severidad
+*Figura H03. Landing `a33abf7`, ejecución local. El foco está en el CTA móvil que resuelve al fragmento vacío.*
 
-La inspección empleó las **diez heurísticas de Jakob Nielsen** para valorar visibilidad, consistencia, control y prevención de errores. Los aspectos de accesibilidad se examinaron por separado mediante criterios pertinentes de **WCAG 2.2 AA**. Adicionalmente, se revisó la coherencia IoT entre validez del dato, antigüedad de la lectura, conectividad y señalización de sincronización.
+**H04 — La elección del idioma se pierde al recargar.** Pantallas **navegación web y perfil móvil**. **Nielsen 7, flexibilidad y eficiencia de uso. Severidad 2.** Con el navegador en inglés, se eligió español en el panel lateral. Tras recargar, el selector y el panel volvieron al inglés. La inicialización web consulta el idioma del navegador y el selector solo cambia el idioma en memoria. En Flutter, la lectura de `AppState` y del ajuste confirma que la selección también se conserva en memoria y parte de español al iniciar el proceso. El usuario debe repetir el ajuste. Persistir el idioma por cuenta o dispositivo y restaurarlo antes de mostrar la primera pantalla. [Inicialización web](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/app.config.ts) · [Selector web](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/shared/presentation/components/language-switcher/language-switcher.ts) · [Estado móvil](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/core/state/app_state.dart).
 
-Para presentar los hallazgos según la escala 1–4 del Anexo D, se utiliza la siguiente interpretación:
+![Panel de monitoreo con español seleccionado](assets/ice-track/auditoria-2026-12-02/h04-web-es.png)
 
-| Nivel | Severidad | Interpretación |
-|:--:|:--|:--|
-| 1 | Cosmético | Problema de presentación de impacto bajo. |
-| 2 | Menor o moderado | Dificulta la experiencia, pero no necesariamente impide completar el flujo. |
-| 3 | Importante | Puede afectar significativamente la comprensión o ejecución de tareas. |
-| 4 | Crítico | Compromete una función esencial o impide una tarea relevante. |
+*Figura H04a. Frontend `a565b0d`, panel en español tras la elección manual.*
 
+![El mismo panel vuelve a mostrarse en inglés al recargar](assets/ice-track/auditoria-2026-12-02/h04-web-recarga.png)
 
-##### 6.3.3.5. Resumen ejecutivo de resultados
+*Figura H04b. Frontend `a565b0d`, mismo contexto y datos de prueba al recargar con el navegador en inglés.*
 
-La auditoría del 13/11 identificó **ocho hallazgos históricos**: **tres de severidad 3** (H01–H03) y **cinco de severidad 2** (H04–H08). La revisión diferencial del 14/11 **no demuestra que los ocho problemas sigan vigentes**:
+**H06 — El banner de Órdenes conserva el estado anterior al simular desconexión.** Pantalla **Órdenes móvil**. **Nielsen 1, visibilidad del estado del sistema. Severidad 2.** Después de activar mediante `AppState.setOffline(true)` el mismo estado que usa el interruptor del perfil, la pantalla de Órdenes ya montada siguió mostrando «Todo sincronizado». El banner se instancia como un widget constante dentro de `Watch` y no escucha el estado por sí mismo. El técnico puede asumir que las intervenciones se envían durante la simulación. Hacer que el banner observe los cambios de conectividad y de la cola. Repetir la regresión con cambios reales de red y registros pendientes. [Composición de Órdenes](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/service_requests/presentation/orders_page.dart) · [Banner de estado](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/core/widgets/widgets.dart).
 
-- **H07:** corregido en el código móvil `develop`, con prueba local de cinco opciones traducidas al inglés; falta validación en dispositivo físico.
-- **H05 y H06:** reproducidos nuevamente mediante pruebas locales de widgets sobre `develop`.
-- **H01 y H03:** conservan el respaldo de las revisiones originales, pues no se reportaron nuevos SHA en Edge y Landing Page.
-- **H02, H04 y H08:** requieren nuevas pruebas completas en las versiones `develop` antes de determinar su estado actual.
+![Banner verde después de activar el modo offline simulado en la prueba de widgets](assets/ice-track/auditoria-2026-12-02/h06-offline.png)
 
-Esta clasificación impide presentar una corrección comprobada como error vigente o atribuir a una rama nueva defectos que solo fueron demostrados en una revisión anterior.
+*Figura H06. Móvil `ffd4c03`, Órdenes montada en Flutter después del cambio a offline simulado. El banner mantiene el estado anterior.*
 
-##### 6.3.3.6. Matriz consolidada de hallazgos
+**H09 — El video del equipo carece de un destino alternativo.** Pantalla **Landing, About the Team**. **Nielsen 9, reconocimiento y recuperación de errores. Severidad 2.** Ambos controles abren por teclado un reproductor en un iframe con título y transfieren el foco. Si este reproductor se bloquea, el botón se reemplaza por el iframe y la tarjeta del equipo queda sin acción para abrir el video directamente. La tarjeta del producto sí tiene un enlace externo. Agregar al equipo un enlace visible a YouTube y conservar una opción de reintento cuando falla el reproductor. [Tarjetas de video](https://github.com/IceTrack-IoT/LandingPage-IceTrack_IoT/blob/a33abf7c2d1b52a96698adf017bc6d1362414f45/index.html) · [Carga del reproductor](https://github.com/IceTrack-IoT/LandingPage-IceTrack_IoT/blob/a33abf7c2d1b52a96698adf017bc6d1362414f45/scripts/main.js).
 
-| ID | Componente y problema observado | Heurística o criterio | Severidad original | Estado diferencial al 14/11 | Mejora recomendada |
-|:--:|:--|:--|:--:|:--|:--|
-| **H01** | Edge agrega una lectura con `sensorValid=false` y pierde su indicador de calidad. | Nielsen 1 — Visibilidad; coherencia IoT | **3** | Hallazgo original respaldado por el mismo SHA reportado; sin prueba física. | Propagar validez y fecha del último dato confiable; excluir lecturas inválidas de estadísticas. |
-| **H02** | La web indica “Within threshold” para una medición de hace 24 horas, aunque también dice “Reported yesterday”. | Nielsen 1 — Visibilidad del estado | **3** | Código relacionado identificado en `develop`; sin reproducción integral nueva. | Mostrar “estado actual desconocido” al vencer el período de frescura. |
-| **H03** | Los CTA finales de la Landing Page para web y móvil utilizan `href="#"`. | Nielsen 4 — Consistencia y estándares | **3** | Sin modificación de SHA reportada para la landing. | Reemplazar destinos ficticios por enlaces funcionales o explicar disponibilidad. |
-| **H04** | La preferencia manual de idioma se pierde al recargar web o móvil. | Nielsen 7 — Flexibilidad y eficiencia | **2** | Se identificó lógica relacionada; falta repetir el flujo completo en `develop`. | Guardar y restaurar la preferencia de idioma en cada canal. |
-| **H05** | En Flutter Web, el campo contraseña carece de un nombre accesible; el correo presenta diferencia entre etiqueta y nombre anunciado. | WCAG 1.3.1, 4.1.2 y 2.5.3 | **2** | **Reproducido en pruebas locales de widgets de `develop`**; nativo pendiente. | Asociar etiquetas programáticas y probar lectores de pantalla. |
-| **H06** | El banner “Todo sincronizado” permanece visible al activar el modo offline simulado. | Nielsen 1 — Visibilidad del estado | **2** | **Reproducido en widgets de `develop`**. | Actualizar el indicador al cambiar conectividad simulada, pendientes e idioma. |
-| **H07** | En `main`, las opciones de intervención siguen en español tras cambiar al inglés. | Nielsen 4 — Consistencia y estándares | **2** | **Corregido en código móvil `develop`**; cinco opciones verificadas localmente en inglés. | Mantener regresiones de traducción y revisar en Android/iOS. |
+![Tarjeta About the Team con el control del reproductor](assets/ice-track/auditoria-2026-12-02/h09-video-equipo.png)
 
+*Figura H09a. Landing `a33abf7`, tarjeta del equipo en Chromium antes de cargar el iframe.*
 
-##### 6.3.3.7. Descripción detallada de los problemas
+![Tarjeta del equipo sin enlace alternativo tras impedir la carga del iframe](assets/ice-track/auditoria-2026-12-02/h09-video-bloqueado.png)
 
-**H01 — Pérdida de calidad de las mediciones térmicas.** En la sonda original se utilizó una muestra con `sensor_valid=False`, **99 fallos** y una temperatura retenida de **4 °C**. El lote generado presentó `sample_count=1` y estadísticas a 4 °C sin conservar el indicador de invalidez. Esto crea el riesgo de interpretar una lectura retenida como una medición nueva y válida. Se recomienda transportar el estado de calidad a través de Edge y los contratos de consulta, conservar la fecha de la última lectura válida y excluir muestras inválidas de cálculos agregados. **Estado:** hallazgo histórico sin cambio de SHA de Edge reportado; no se evaluó hardware real.
+*Figura H09b. Landing `a33abf7`, bloqueo simulado del reproductor incrustado. La prueba acredita que no hay alternativa en la tarjeta.*
 
-![Mockup del dashboard web del informe AV2](assets/ice-track/D02_web_dashboard.png)
+**H10 — La política de puerta permite enviar fracciones en campos enteros.** Pantalla **Telemetría del equipo, política de puerta**. **Nielsen 5 y 9, prevención y recuperación de errores. Severidad 2.** Con `3.5` minutos, el navegador registró `stepMismatch`, pero el formulario no marcó el campo y envió `door_open_alert_minutes: 3.5` al pulsar Guardar. El recurso Java declara `Integer`. El usuario puede enviar una duración que la interfaz debería corregir antes de la petición. La respuesta de rechazo de la captura es de prueba y deja pendiente comprobar si el servidor desplegado rechaza o convierte el número. Validar enteros en los tres campos, explicar la restricción junto al valor y mantener el valor introducido al informar el error. [Validación web](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/monitoring/presentation/components/door-policy-form/door-policy-form.ts) · [Contrato Java](https://github.com/IceTrack-IoT/Platform-IceTrack_IoT/blob/422861d69ec4a0e272fe2ab9d24d332c74d0ebf7/src/main/java/pe/edu/upc/ice/track/platform/monitoring/interfaces/rest/resources/UpdateAlertPolicyResource.java).
 
-*Figura D02. Mockup del dashboard web incluido en el PDF AV2. Es contexto de diseño; no acredita la frescura de datos ni la reproducción de H02.*
+![Política de puerta con un tiempo fraccionario enviado](assets/ice-track/auditoria-2026-12-02/h10-politica-puerta.png)
 
-**H02 — Interpretación inadecuada de datos antiguos.** En una prueba con datos sintéticos, la tarjeta web mostró simultáneamente **“4.0°C / Within threshold / Reported yesterday”**. Aunque la antigüedad era visible, el mensaje de conformidad podía interpretarse como un estado térmico actual. La mejora propuesta es separar **valor registrado**, **frescura de la lectura**, **conectividad** y **estado actual conocido o desconocido**. **Estado:** se observó código relacionado en `develop`, pero falta repetir el flujo integral en ese build y en su despliegue.
+*Figura H10. Frontend `a565b0d`, prueba local con rechazo HTTP 400 simulado después del envío de 3,5 minutos.*
 
-![Mockup de la landing page del informe AV2](assets/ice-track/D01_landing_mockup.png)
+##### 6.3.3.5. Procesamiento IoT y accesibilidad
 
-*Figura D01. Mockup de la landing page incluido en el PDF AV2. Es contexto de diseño y no demuestra el funcionamiento ni los destinos de los CTA descritos en H03.*
+**H01 — El contrato pierde la calidad térmica del lote.** Componente **Edge → ingesta cloud**. Riesgo de integridad IoT con efecto sobre **Nielsen 1** en monitoreo. **Severidad 3** por la posibilidad de mostrar conformidad con una medición retenida. Firmware transmite `sensorValid` y Edge comprueba ese indicador antes de evaluar umbrales térmicos. En la prueba con una sola muestra inválida de 4 °C y 99 fallos, el POST serializado contenía `avg_temperature=4.0` y `sample_count=1`, sin indicador de calidad. En el lote mixto de 4 °C inválidos y 6 °C válidos, el promedio fue 6 °C, pero `sample_count=2`; el backend utiliza ese conteo como ponderación. Propagar el conteo de muestras válidas y la fecha de la última lectura válida, excluir lotes sin lecturas válidas del cálculo térmico y conservar el evento de falla por separado. [Telemetría del firmware](https://github.com/IceTrack-IoT/Embedded-App-IceTrack_IoT/blob/087759721cfc19b1d47e4d511324654cabe764b1/IceTrackTelemetry.h) · [Evaluación de umbrales](https://github.com/IceTrack-IoT/icetrack-edge-service/blob/306b974df91232afd155f57ccc3f01f71ab4ae9b/telemetry/application/control_services.py) · [Agregación Edge](https://github.com/IceTrack-IoT/icetrack-edge-service/blob/306b974df91232afd155f57ccc3f01f71ab4ae9b/synchronization/infrastructure/repositories.py) · [Serialización HTTP](https://github.com/IceTrack-IoT/icetrack-edge-service/blob/306b974df91232afd155f57ccc3f01f71ab4ae9b/synchronization/infrastructure/cloud_gateway.py) · [Ponderación en backend](https://github.com/IceTrack-IoT/Platform-IceTrack_IoT/blob/422861d69ec4a0e272fe2ab9d24d332c74d0ebf7/src/main/java/pe/edu/upc/ice/track/platform/monitoring/domain/model/valueobjects/TelemetryBucket.java).
 
-**H03 — Enlaces no funcionales en la Landing Page.** Los CTA “Register Facility (Web Platform)” y “Download Mobile App” utilizaban `href="#"` en la revisión original. Esto no permite completar las acciones anunciadas. Se recomienda asociar destinos reales o mostrar con claridad la disponibilidad de cada producto. **Estado:** sin cambio de SHA de Landing Page reportado; la comparación con HTML publicado corresponde a la auditoría original.
+![Payloads de Edge para un lote inválido y un lote mixto](assets/ice-track/auditoria-2026-12-02/h01-lotes-edge.png)
 
-**H04 — Pérdida de la selección de idioma.** La auditoría original reprodujo el retorno al idioma inicial después de recargar las interfaces web y móvil. Se recomienda persistir la preferencia seleccionada y comprobar su recuperación al recargar y reabrir cada canal. **Estado:** aún se requiere una repetición integral de la prueba en las ramas `develop`.
+*Figura H01. Edge `306b974`, captura de los payloads realmente serializados en dos pruebas locales. Se interceptó el envío HTTP.*
 
-![Prototipo móvil de creación de cuenta incluido en el informe AV2](assets/ice-track/D04_movil_login.png)
+**H05 — El control de contraseña carece de nombre accesible.** Pantalla **Inicio de sesión móvil**. **WCAG 2.2 AA, 1.3.1 y 4.1.2. Severidad 2.** El texto de contraseña es un widget separado y la decoración del campo solo proporciona iconos. El botón de visibilidad tampoco declara un nombre que indique si muestra u oculta la contraseña. Esto dificulta identificar los controles con lector de pantalla. Asociar el nombre al campo y añadir un nombre localizado al botón según su estado. En Flutter, el nodo del editor se identificó como campo de texto oculto y su etiqueta resultó vacía. Queda pendiente probar TalkBack y VoiceOver. [Formulario de inicio de sesión](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/iam/presentation/sign_in_page.dart).
 
-*Figura D04. Prototipo móvil de IceTrack (PDF AV2, p. 187). Contextualiza la interfaz; no acredita el árbol semántico de Flutter Web ni la reproducción de H05.*
+![Formulario móvil con la etiqueta visible de contraseña fuera del campo](assets/ice-track/auditoria-2026-12-02/h05-login.png)
 
-**H05 — Etiquetas accesibles insuficientes en el login móvil.** En Flutter Web se identificó la falta de nombre accesible del campo de contraseña y una diferencia entre la etiqueta visible y el nombre del correo. Las pruebas de widgets en `develop` reprodujeron el problema de contraseña. Se recomienda definir etiquetas semánticas asociadas a los controles y comprobar el resultado con el árbol de accesibilidad y, posteriormente, con **TalkBack** y **VoiceOver**. **Estado:** reproducido localmente; no validado en Android/iOS.
+*Figura H05. Móvil `ffd4c03`, formulario ejecutado en Flutter. La ausencia del nombre se comprobó en el nodo semántico, mientras la captura muestra la etiqueta visible.*
 
-**H06 — Indicador de sincronización que no refleja el estado offline.** Al activar el modo offline simulado y regresar a Órdenes, el banner continuó indicando “Todo sincronizado”. La revisión diferencial reprodujo el comportamiento en widgets de `develop`. Se recomienda que el banner reaccione inmediatamente a los cambios del estado offline, operaciones pendientes e idioma, sin exigir reiniciar la pantalla. **Estado:** reproducido en modo de simulación; no equivale a una prueba de pérdida real de red.
+**H08 — Contraste bajo en navegación y KPI móvil.** Pantallas **barra inferior y Órdenes**. **WCAG 2.2 AA, 1.4.3. Severidad 2.** Se recalculó la luminancia relativa de los colores declarados sobre blanco. Etiquetas inactivas de 12 px `#94A3B8`: **2,56:1** frente a **4,5:1**. Valor «En progreso» de 28 px en negrita, `#F59E0B`: **2,15:1** frente a **3:1**. Las etiquetas del KPI con `#475569` alcanzan **7,58:1**. El contraste bajo dificulta leer destinos y cantidades. Oscurecer los tokens en esos contextos y verificar su contraste en el dispositivo. [Tema y navegación](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/core/theme/app_theme.dart) · [Colores](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/core/theme/app_colors.dart) · [KPI de Órdenes](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/service_requests/presentation/orders_page.dart).
 
-**H07 — Traducciones incompletas en la intervención móvil.** La revisión `main` mostraba cuatro opciones de intervención en español pese a seleccionar inglés. En la revisión móvil `develop`, el contenido pasó a utilizar traducciones y una prueba local verificó **cinco opciones en inglés**. **Estado:** corrección constatada en código y prueba local reportada. Se mantiene el registro histórico y se recomienda una regresión en ambos idiomas y una comprobación en un dispositivo real; no corresponde clasificarlo como defecto vigente confirmado de `develop`.
+![KPI En progreso y destinos no seleccionados de la barra inferior](assets/ice-track/auditoria-2026-12-02/h08-contraste.png)
 
+*Figura H08. Móvil `ffd4c03`, Órdenes y barra inferior renderizadas en la prueba Flutter. Las razones de contraste se calcularon a partir de los colores del código.*
 
+##### 6.3.3.6. Correcciones y pruebas pendientes
 
-##### 6.3.3.8. Fortalezas observadas
+- **H07, opciones de intervención.** Se comprobó por inspección que las cinco opciones usan claves con traducción inglesa y que el cambio móvil posterior solo toca el identificador del cliente OAuth web. La prueba de widgets en `ffd4c03` volvió a verificar las cinco opciones en inglés. Se retira de los defectos vigentes y queda pendiente la regresión en un dispositivo. [Opciones de intervención](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/service_requests/presentation/intervention_page.dart) · [Traducciones](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/core/i18n/app_strings.dart).
 
-La revisión original también registró comportamientos favorables dentro de los escenarios evaluados:
+  ![Cinco opciones de intervención traducidas al inglés](assets/ice-track/auditoria-2026-12-02/h07-intervencion.png)
 
-- Se solicitaba confirmación al resolver alertas y un motivo al descartarlas.
-- Las alertas `ACKNOWLEDGED` permanecían en el conjunto activo; el historial diferenciaba `RESOLVED` de `DISMISSED`.
-- Algunos formularios web vinculaban etiquetas con mensajes de error.
-- La Landing Page admitía el cierre del menú con la tecla **Escape**.
-- Algunos controles web protegían parcialmente contra acciones repetidas mientras una operación estaba pendiente.
-- La revisión diferencial reconoció la corrección de **H07** y la existencia de llamadas API y cola offline local en el móvil `develop`.
+  *Figura H07. Móvil `ffd4c03`, opciones de intervención verificadas en Flutter con una orden de prueba.*
+- **Intervenciones offline.** La cola persiste en `SharedPreferences`. Ante error de red se conserva; ante otros errores de API, el código muestra el identificador de la orden y retira la entrada. Queda por validar el tratamiento de fallos transitorios y la recuperación del contenido en un dispositivo. [Persistencia local](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/service_requests/infrastructure/offline_intervention_queue.dart) · [Reintento y reconciliación](https://github.com/IceTrack-IoT/Icetrack-mobile-app/blob/ffd4c032e23d0ac929dbcc672fc57c4507f44ae4/lib/service_requests/application/service_request_store.dart).
+- **Calibración y verificación de direcciones.** En Chromium, el offset de 99 °C se marcó inválido y no generó petición. En el alta de sede, la web envió la dirección escrita y mostró «Verified address» y «Use another address» tras recibir una respuesta simulada. Quedan pendientes la verificación con el proveedor de mapas, la caducidad del token y la aplicación de un offset válido por un equipo. [Validación de calibración](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/assets/presentation/components/equipment-calibration-form/equipment-calibration-form.ts) · [Estados de verificación de dirección](https://github.com/IceTrack-IoT/Frontend-IceTrack_IoT/blob/a565b0d7340d53b1fc46d1434e6ba1aa42eb5953/src/app/assets/presentation/components/site-address-verification/site-address-verification.html).
+- **Backend, firmware y móvil.** Se revisaron la política de puerta y los tipos de alerta, los cambios del firmware para luminosidad y señalización, y el cambio OAuth móvil. Quedan pendientes el umbral en hardware, la entrega de alertas de extremo a extremo y un inicio de sesión con una cuenta de prueba. Pasaron las 21 pruebas existentes de Edge y las cuatro comprobaciones locales de widgets. El wrapper del backend carecía de su archivo de configuración y la suite Java quedó pendiente. No se realizaron ensayos físicos ni entrevistas.
 
-Estas fortalezas se limitan a las pruebas declaradas y no certifican accesibilidad global, persistencia remota o comportamiento productivo.
+##### 6.3.3.7. Prioridades
 
-##### 6.3.3.9. Cobertura de las heurísticas de Nielsen y accesibilidad
-
-| Heurística | Evaluación documentada |
-|:--|:--|
-| **N1. Visibilidad del estado del sistema** | H01, H02 y H06 evidencian la importancia de distinguir validez, antigüedad y sincronización; H06 se reprodujo en `develop`. |
-| **N2. Correspondencia con el mundo real** | Se identificó una discrepancia documental entre refrigeración positiva y referencias a congelación. |
-| **N3. Control y libertad del usuario** | Se observaron confirmaciones y cierre del menú con Escape; la recuperación de borradores no se validó. |
-| **N4. Consistencia y estándares** | H03 afecta destinos de navegación; H07 fue corregido en `develop`. |
-| **N5. Prevención de errores** | Se verificaron validaciones locales; falta demostrar idempotencia de extremo a extremo. |
-| **N6. Reconocimiento antes que recuerdo** | Existen etiquetas y ayudas parciales; no se estudió la carga cognitiva con usuarios. |
-| **N7. Flexibilidad y eficiencia** | H04 requiere revalidación completa de persistencia del idioma. |
-| **N8. Diseño estético y minimalista** | No se identificó otro defecto específico confirmado; el contraste se evalúa aparte mediante WCAG. |
-| **N9. Ayuda a reconocer y recuperarse de errores** | Se observaron mensajes de error y posibilidades parciales de reintento. |
-| **N10. Ayuda y documentación** | Se identificaron ayudas parciales y discrepancias documentales aún por resolver. |
-
-
-
-##### 6.3.3.10. Inconsistencias documentales y aspectos de integración pendientes
-
-**Alcance de temperatura.** La rama del informe `AV2` señala un rango de **0–30 °C** en la historia **US-36**, mientras que la sección de diseño conserva referencias a `FREEZER` y a temperaturas negativas. El problema identificado es una **inconsistencia documental de alcance**, no una prueba de que la aplicación contradiga necesariamente la US vigente. Se recomienda definir si el producto contempla congelación y alinear historias, diseños, mockups, sensores, contratos y ejemplos con esa decisión.
-
-**Implementación móvil offline.** La rama móvil `develop` contiene **llamadas API** y una **cola local almacenada mediante `SharedPreferences`**. Por lo tanto, no es correcto calificar esa rama simplemente como “solo mock”. Sin embargo, esto no acredita que la cola recupere todos los registros tras un cierre forzado, que sincronice correctamente con el backend, que evite duplicados o que confirme la recepción de cada operación.
-
-**Navegación móvil.** La documentación mencionaba menú hamburguesa y barra inferior, mientras que la implementación previamente observada utilizaba una barra inferior sin que se constatara un menú adicional. Esta divergencia debe tratarse como asunto de **trazabilidad del diseño**, no como una infracción automática de las heurísticas.
-
-**Despliegues y versiones.** Los SHA examinados no prueban qué revisión se encuentra actualmente publicada. La auditoría original reportó respuestas HTTP 200 de URLs públicas, pero también un bloqueo de Chromium por confianza de certificados en ese entorno particular; no es válido deducir una caída general de los servicios a partir de ese bloqueo.
-
-##### 6.3.3.11. Riesgos no comprobados y pruebas sugeridas
-
-Los siguientes puntos se registran **como pruebas pendientes**, no como nuevos defectos confirmados ni como nuevas severidades:
-
-| Código | Aspecto pendiente | Comprobación recomendada |
-|:--:|:--|:--|
-| R01 | Persistencia y entrega de cola offline | Crear un registro offline, cerrar el proceso, reiniciar, reconectar y verificar recepción en el backend. |
-| R02 | Duplicaciones y conflictos | Simular timeout, reintento, concurrencia y reordenamiento con identificación idempotente. |
-| R03 | Sensores y cadena IoT real | Ensayar ESP32/gateway, pérdida de sensor y Wi-Fi, y propagación de calidad de la lectura. |
-| R04 | Identidad, permisos y geocodificación | Probar OAuth, roles, revocación y direcciones ambiguas con identidades controladas. |
-| R05 | Notificaciones push | Evaluar permisos denegados, duplicaciones y apertura contextual en dispositivo. |
-| R06 | Accesibilidad nativa | Probar TalkBack, VoiceOver, navegación por teclado, foco y escalado de texto. |
-| R07 | Frescura de telemetría en `develop` | Presentar lecturas antiguas y verificar mensajes, hora de reporte y alertas. |
-
-
-##### 6.3.3.12. Recomendaciones priorizadas
-
-| Prioridad | Acción de mejora | Criterio de verificación |
-|:--:|:--|:--|
-| **Alta** | Conservar la validez y antigüedad de los datos desde sensor/Edge hasta web. | Las muestras inválidas no se presentan como actuales y las lecturas vencidas muestran estado desconocido. |
-| **Alta** | Corregir los CTA de la Landing Page. | Los enlaces llevan a destinos funcionales y coherentes con su etiqueta. |
-| **Media** | Hacer reactivo el banner de sincronización móvil. | Cambios de offline, pendientes y reconexión se reflejan inmediatamente. |
-| **Media** | Mejorar el nombre accesible de los campos del login. | Correo y contraseña se identifican correctamente mediante semántica y lector de pantalla. |
-| **Media** | Revalidar idioma y contraste en `develop`. | La preferencia de idioma persiste y los contrastes cumplen sus umbrales aplicables. |
-| **Media** | Completar regresión de H07 en dispositivo. | Las opciones de intervención aparecen traducidas en ambos idiomas en Android/iOS. |
-| **Media** | Unificar el rango de temperatura y la terminología de los diseños. | Historias, pantallas y ejemplos no se contradicen respecto de `FREEZER` y 0–30 °C. |
-| **Baja** | Verificar sincronización offline de extremo a extremo. | La cola sobrevive al cierre, el backend confirma la entrega y no se duplican operaciones. |
-
-
-##### 6.3.3.14. Conclusiones de la auditoría heurística
-
-La evaluación revela problemas relevantes para la confianza y comprensión de un sistema IoT: **una lectura inválida puede perder su condición de calidad**, **una medición antigua puede conservar una etiqueta de conformidad**, y **la indicación de sincronización puede no reflejar el estado offline simulado**. Estos hallazgos justifican priorizar la diferenciación explícita entre **dato válido**, **dato antiguo** y **dato sincronizado**.
-
-En conclusión, la auditoría permite formular recomendaciones concretas y priorizadas para IceTrack, sin extrapolar pruebas locales a funcionamiento productivo ni presentar hallazgos históricos como fallos actuales confirmados. 
-
+Corregir primero la representación de datos atrasados o inválidos (H02 y H01), porque ambos pueden afectar una decisión de monitoreo. Resolver después el acceso a la aplicación móvil (H03), la validación de la política de puerta (H10), el banner de sincronización (H06), las barreras de accesibilidad (H05 y H08), la persistencia del idioma (H04) y la recuperación del video del equipo (H09).
 
 
 # Conclusiones
