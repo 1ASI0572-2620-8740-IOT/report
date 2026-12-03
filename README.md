@@ -6352,6 +6352,52 @@ Las historias agrupadas en las filas S3-05 a S3-12 comparten incrementos transve
 
 #### 6.2.3.4. Development Evidence for Sprint Review
 
+El incremento documentado para Sprint 3 consolidó los servicios persistentes del backend, la edición descriptiva de catálogos operativos, la documentación de contratos OpenAPI/Swagger y los flujos de tratamiento con liberación manual y timed release. Esta sección recoge cambios del ciclo entre el 25 de octubre y el 1 de diciembre de 2026. La rama indicada es aquella en la que se comprobó que el commit está disponible; no necesariamente es la rama en que se creó. Las fechas están en hora de Lima (UTC−5). El guion en la columna **Commit Message Body** indica que el commit no tiene un cuerpo adicional; la última columna describe el cambio observado. Los enlaces a repositorios privados requieren acceso al equipo.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) | Evidencia del cambio |
+|:--|:--|:--|:--|:--|:--|:--|
+| Backend | develop | `510695d` | `fix: preserve emergency interlock and track water quality alerts` | — | 2026-12-01 | Interbloqueo de emergencia y seguimiento de alertas de calidad del agua. |
+| Backend | develop | `2de1af1` | `feat(treatment): configure timed release and manual closure` | — | 2026-11-30 | Configuración de liberación programada y cierre manual del tratamiento. |
+| Backend | develop | `11ae250` | `test(configuration): cover descriptive catalog updates` | — | 2026-11-12 | Pruebas de actualizaciones descriptivas del catálogo de configuración. |
+| Backend | develop | `606e6ea` | `feat(configuration): support descriptive updates for groups and reservoirs` | — | 2026-11-12 | Soporte para actualizaciones descriptivas de grupos y reservorios. |
+| Backend | develop | `280ba1f` | `docs(treatment): document manual release block reasons` | — | 2026-11-12 | Documentación de motivos de bloqueo de liberación manual. |
+| Backend | develop | `cc11c28` | `test(treatment): cover active process and manual release blocks` | — | 2026-11-12 | Pruebas de proceso activo y bloqueos de liberación manual. |
+| Backend | develop | `661717f` | `feat(treatment): explain blocked operator actions` | — | 2026-11-12 | Explicación de acciones bloqueadas del operario en tratamiento. |
+| Backend | develop | `d115adc` | `docs(configuration): document device description update contract` | — | 2026-11-12 | Contrato de actualización de descripción de dispositivo. |
+| Backend | develop | `c7d990d` | `test(configuration): cover device description edits and routing` | — | 2026-11-12 | Pruebas de edición de descripción de dispositivo y enrutamiento. |
+| Backend | develop | `847d1e1` | `feat(configuration): allow editing device alias and model` | — | 2026-11-12 | Edición de alias y modelo de dispositivo por el Administrador. |
+| Backend | develop | `5b79c2b` | `docs(api-docs): explain service documentation and Render deployment` | — | 2026-11-08 | Documentación de servicios y despliegue en Render. |
+| Backend | develop | `9801202` | `test(api-docs): verify Swagger access and protected API contracts` | — | 2026-11-08 | Verificación de acceso a Swagger y contratos de API protegidos. |
+| Backend | develop | `980c692` | `feat(api-docs): expose secured per-service Swagger and OpenAPI` | — | 2026-11-08 | Exposición de Swagger y OpenAPI asegurados por servicio. |
+| Backend | develop | `d05dd53` | `docs(render): document deployment setup and integration verification` | — | 2026-11-07 | Documentación de configuración de despliegue y verificación de integración. |
+| Backend | develop | `99f0190` | `fix(gateway): enable verified product routes for Render profile` | — | 2026-11-07 | Rutas de producto verificadas para el perfil de Render en el Gateway. |
+| Backend | develop | `6b1d242` | `build(render): prepare free Docker services and Supabase configuration` | — | 2026-11-07 | Preparación de servicios Docker gratuitos y configuración de Supabase. |
+| Backend | develop | `68f4cc2` | `test(monitoring): use UTC report dates across local time zones` | — | 2026-11-05 | Uso de fechas UTC en reportes de monitoreo independientemente de la zona horaria. |
+| Backend | develop | `6424694` | `docs(configuration): mark published configuration APIs as implemented` | — | 2026-11-05 | APIs públicas de configuración marcadas como implementadas. |
+| Backend | develop | `26aeb73` | `docs(contracts): align public APIs and local integration guide` | — | 2026-11-05 | Alineación de APIs públicas y guía de integración local. |
+| Backend | develop | `562600f` | `feat(runtime): configure local databases and internal service credentials` | — | 2026-11-05 | Configuración de bases de datos locales y credenciales internas de servicios. |
+| Backend | develop | `35feeac` | `fix(gateway): enforce local integration security and route contracts` | — | 2026-11-05 | Seguridad de integración local y contratos de rutas en el Gateway. |
+| Backend | develop | `62b66d0` | `feat(monitoring): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de monitoreo completados. |
+| Backend | develop | `4f18c31` | `feat(treatment): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de tratamiento completados. |
+| Backend | develop | `9038d9e` | `feat(telemetry): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de telemetría completados. |
+| Backend | develop | `9e89abc` | `feat(configuration): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de configuración completados. |
+| Backend | develop | `cb1d691` | `feat(device-identity): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de identidad de dispositivo completados. |
+| Backend | develop | `3d54fa9` | `feat(human-iam): complete persistent local backend workflows` | — | 2026-11-05 | Flujos persistentes locales de IAM humano completados. |
+| Backend | develop | `d28b60c` | `chore(repo): keep internal planning and review notes local` | — | 2026-11-05 | Notas internas de planeación y revisión mantenidas localmente. |
+| Backend | develop | `86f9a51` | `docs(backend): record integration audit and verification` | — | 2026-10-26 | Registro de auditoría y verificación de integración del backend. |
+| Backend | develop | `cf62971` | `fix(contracts): preserve nullable object semantics in OpenAPI` | — | 2026-10-26 | Semántica de objetos nulos preservada en contratos OpenAPI. |
+| Backend | develop | `14ff8aa` | `docs(backend): clarify IAM increment and verification boundaries` | — | 2026-10-26 | Límites de incremento y verificación de IAM aclarados. |
+| Backend | develop | `fc43406` | `test(iam): cover account security and isolated PostgreSQL persistence` | — | 2026-10-26 | Seguridad de cuentas y persistencia aislada de PostgreSQL en IAM. |
+| Backend | develop | `256eb9f` | `feat(iam): persist atomic organization and operator account creation` | — | 2026-10-26 | Creación atómica de organización y cuenta de operario en IAM. |
+| Backend | develop | `f5e8c2d` | `fix(build): enable Flyway auto-configuration in microservices` | — | 2026-10-26 | Auto-configuración de Flyway habilitada en microservicios. |
+| Backend | develop | `a39324d` | `test(contracts): verify public API structure and query matrix` | — | 2026-10-26 | Verificación de estructura pública de API y matriz de consultas. |
+| Backend | develop | `58546fd` | `docs(contracts): complete public response descriptions and query filters` | — | 2026-10-26 | Descripciones de respuesta pública y filtros de consulta completados. |
+| Backend | develop | `002f70e` | `feat(contracts): preserve public DTOs with verified serialization` | — | 2026-10-26 | DTOs públicos preservados con serialización verificada. |
+| Backend | develop | `77d0f11` | `feat(iam): add session and first-access domain core` | — | 2026-10-25 | Núcleo de dominio de sesión y primer acceso en IAM. |
+| Backend | develop | `9665814` | `chore(backend): initialize microservices and api gateway foundation` | — | 2026-10-25 | Inicialización de microservicios y fundación del API Gateway. |
+
+Los cambios de código están integrados en `develop`. Sus verificaciones se registran en [Testing Suite Evidence](#6235-testing-suite-evidence-for-sprint-review). La integración en la rama no acredita por sí sola un despliegue actualizado ni una prueba de extremo a extremo con el backend y PostgreSQL.
+
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
 **Estado de actualización: sin cambios en los flujos de autenticación, primer acceso e identidad del dispositivo.** La suite Maven del backend finalizó con `BUILD SUCCESS`. Las 16 pruebas de integración de Human IAM se ejecutaron por separado con PostgreSQL y terminaron sin fallos ni omisiones.
