@@ -6285,6 +6285,22 @@ El [PR #7 del informe](https://github.com/1ASI0572-2620-8740-IOT/report/pull/7) 
 
 #### 6.2.3.2. Aspect Leaders and Collaborators
 
+Durante el Sprint 3, la coordinación de HydroLink se centra en consolidar el incremento de HydroGuard: integrar la edición descriptiva de grupos y reservorios, mejorar la navegación y el historial del Operario, incorporar la liberación temporizada y el manejo de emergencia, y completar las evidencias de pruebas y entrega. La matriz LACX identifica el liderazgo (**L**) y la colaboración (**C**) por aspecto. La persona líder coordina decisiones y la integración de aportes; los colaboradores apoyan la implementación, revisión y documentación.
+
+El equipo mantuvo la distribución de liderazgo y colaboración del [Sprint 2](#6222-aspect-leaders-and-collaborators), dando continuidad a las responsabilidades por aspecto durante la integración y el cierre del Sprint 3.
+
+| Integrante / GitHub | IAM y acceso administrativo | Configuración de dispositivos | Telemetría IoT | Monitoreo y trazabilidad | UX/UI y estándares | Arquitectura e informe |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| Gomez Hurtado, Miguel Angel (`Miguel26112001`) | C | C | L | C | C | L |
+| Rodriguez Macedo, Sebastian (`Shiftinnnnn`) | C | L | C | C | C | L |
+| Santur Tello, Andrea Elizabeth (`andreli-star`) | C | C | C | C | L | C |
+| Prieto Mantari, Leonardo Fabrizzio Junior (`leitojunior36`) | C | C | C | L | C | C |
+| Rios Pacheco, Hector Javier (`Khafna09`) | L | C | C | C | L | C |
+
+Para este sprint, Configuración comprende la integración web de US-05 y la configuración del tiempo de apertura; Telemetría IoT requiere coordinación con Edge y firmware para revisar el transporte de órdenes y sus confirmaciones; Monitoreo y trazabilidad comprende las alertas por desviación y recuperación y el historial de tratamientos. UX/UI abarca el contacto desde la Landing Page y las mejoras de navegación, actualización y mensajes del Operario. Arquitectura e informe articula los contratos entre componentes y el registro de pruebas, ejecución y versiones de entrega. IAM conserva su alcance previo de autenticación y autorización, como se indica en [6.2.3.7](#6237-services-documentation-evidence-for-sprint-review).
+
+La liberación temporizada, el cierre anticipado y el bloqueo de emergencia requieren colaboración entre configuración, tratamiento, monitoreo, aplicación móvil, Edge y ESP32. Esta coordinación vincula las responsabilidades de la matriz con las tareas S3-01 a S3-14 del [Sprint Backlog 3](#6233-sprint-backlog-3) y con las evidencias de implementación, pruebas y ejecución del incremento.
+
 #### 6.2.3.3. Sprint Backlog 3
 
 El Sprint Backlog 3 de HydroGuard documenta el refinamiento y cierre del incremento IoT construido durante los sprints anteriores. Su alcance prioriza el envío real de consultas desde la Landing Page, la edición descriptiva de grupos y reservorios desde la web administrativa, la mejora de la navegación y consulta histórica del Operario, la configuración del tiempo de apertura de la válvula, los mecanismos de cierre y emergencia, y el seguimiento de alertas y recuperación de condiciones operativas.
