@@ -6311,6 +6311,27 @@ El [PR #7 del informe](https://github.com/1ASI0572-2620-8740-IOT/report/pull/7) 
 
 #### 6.2.3.1. Sprint Planning 3
 
+Para la entrega final, HydroLink orientó el Sprint 3 a consolidar el incremento integrado del Sprint 2. La prioridad fue completar y verificar el flujo que va desde la consulta de las mediciones hasta el registro del cierre de la válvula. El alcance también incluyó la edición descriptiva de grupos y reservorios en la web administrativa, las mejoras de consulta en la aplicación del Operario y el formulario de contacto de la Landing Page.
+
+| **Sprint #** | Sprint 3 |
+|:--|:--|
+| **Sprint Planning Background** | |
+| Date | Sin registro verificable de la fecha de la reunión. |
+| Time | Sin registro verificable de la hora. |
+| Location | Sin registro verificable del lugar o canal de la reunión. |
+| Prepared By | Planificación consolidada para la entrega final a partir del informe y del tablero de HydroLink. |
+| Attendees (to planning meeting) | Sin lista de asistencia registrada. Los responsables del sprint figuran en la [matriz LACX](#6232-aspect-leaders-and-collaborators) y en el [Sprint Backlog 3](#6233-sprint-backlog-3). |
+| Sprint 2 Review Summary | El Sprint 2 integró servicios persistentes, la web administrativa, la aplicación móvil del Operario, Edge y el prototipo ESP32. Las [evidencias de ejecución](#6226-execution-evidence-for-sprint-review) registraron la consulta de telemetría y trazabilidad en la web, la configuración desde el móvil y el montaje físico. El Sprint 3 retomó esta base para verificar la apertura por tiempo, el cierre y el registro de eventos, y completar los flujos de consulta y edición del catálogo operativo. |
+| Sprint 2 Retrospective Summary | La documentación del Sprint 2 permitió identificar dos mejoras para el cierre del proyecto. La primera fue vincular cada historia con su tarea, criterio de aceptación y evidencia. La segunda fue registrar el entorno de cada verificación, especialmente cuando un flujo depende de la aplicación, el backend, Edge y el ESP32. Para el Sprint 3 se priorizó comprobar también el comportamiento ante lecturas desactualizadas, fallos de comunicación y órdenes repetidas. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | **Nuestro enfoque** es entregar un incremento integrado de HydroGuard que permita consultar el estado del agua, gestionar la liberación temporizada y seguir el proceso hasta la confirmación del cierre.<br><br>**Creemos que** esta integración permitirá al Operario entender el estado del reservorio y actuar ante una desviación o emergencia, y al Administrador revisar lo ocurrido mediante el historial.<br><br>**Esto se confirmará cuando** se verifique la apertura de 30 a 300 segundos según el modo configurado, el cierre al vencer el plazo o por orden manual, el bloqueo de emergencia y el registro de los eventos de liberación y cierre. La revisión cubrirá además el refresco y el historial móvil, las alertas por desviación y recuperación, la edición de grupos y reservorios conservando sus vínculos y el envío del formulario de contacto. |
+| Sprint 3 Velocity | El cierre registró 14 Engineering Tasks en estado `Done`. El informe acredita las verificaciones documentadas en la revisión del sprint. La velocidad en Story Points requiere un registro de las historias aceptadas en su alcance completo. |
+| Sum of Story Points | El Sprint Backlog registra **14 Engineering Tasks y 81 horas estimadas**. Las 14 historias de usuario y técnicas vinculadas suman **51 SP de referencia** en el Product Backlog. El informe del Sprint 3 registra el esfuerzo por tarea en horas y no una nueva estimación del alcance incremental en SP. |
+
+La planificación agrupó las tareas en seis frentes: contacto en la Landing Page (US-37), edición de grupos y reservorios (US-05), monitoreo e historial móvil (US-11, US-12, US-26 y US-33), liberación controlada (US-09, US-19, US-20 y TS-07), emergencia (US-21 y TS-08) y alertas (US-22 y US-32). Las tareas transversales reunieron la galería, los videos y las referencias de entrega. El detalle de responsables y estimaciones figura en el [Sprint Backlog 3](#6233-sprint-backlog-3).
+
+Para la revisión final, el equipo documentó las [pruebas](#6235-testing-suite-evidence-for-sprint-review), la [ejecución](#6236-execution-evidence-for-sprint-review) y el [despliegue](#6238-software-deployment-evidence-for-sprint-review). La evidencia del prototipo incluye una apertura configurada en 30 segundos y la confirmación de cierre registrada por el firmware. La medición de caudal queda fuera del alcance instrumental del prototipo.
+
 #### 6.2.3.2. Aspect Leaders and Collaborators
 
 Durante el Sprint 3, la coordinación de HydroLink se centra en consolidar el incremento de HydroGuard: integrar la edición descriptiva de grupos y reservorios, mejorar la navegación y el historial del Operario, incorporar la liberación temporizada y el manejo de emergencia, y completar las evidencias de pruebas y entrega. La matriz LACX identifica el liderazgo (**L**) y la colaboración (**C**) por aspecto. La persona líder coordina decisiones y la integración de aportes; los colaboradores apoyan la implementación, revisión y documentación.
