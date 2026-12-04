@@ -78,6 +78,12 @@
 | AV2 | 13/11/2026 | Gomez Hurtado, Miguel Angel | Documentó los servicios y endpoints del Sprint 2, enlazó el prototipo en Wokwi y completó sus aportes de AV2 en Student Outcome. |
 | AV2 | 14/11/2026 | Rios Pacheco, Hector Javier | Ajustó el ángulo del actuador en el firmware del prototipo y registró la entrevista de validación del segmento textil con su evidencia. |
 | AV2 | 14/11/2026 | Santur Tello, Andrea Elizabeth | Actualizó los estados del backlog del Sprint 2 e incorporó los hallazgos de la auditoría heurística del proyecto IceTrack. |
+| TB2 | 30/11–01/12/2026 | Rios Pacheco, Hector Javier | Actualizó el firmware y la documentación del prototipo: apertura temporizada, cierre manual y protocolo de emergencia. Incorporó capturas móviles, la estructura del Sprint 3 y su Student Outcome. |
+| TB2 | 02/12/2026 | Rios Pacheco, Hector Javier | Registró la tercera entrevista de validación del sector textil (EV-T03). |
+| TB2 | 02–04/12/2026 | Santur Tello, Andrea Elizabeth | Actualizó la auditoría heurística de IceTrack y sus capturas. Consolidó las 14 tareas del Sprint 3, sus estimaciones y responsables, vinculó el tablero efectivo con su captura y actualizó su Student Outcome. |
+| TB2 | 03/12/2026 | Rodriguez Macedo, Sebastian | Documentó la matriz de líderes y colaboradores del Sprint 3 y la continuidad de las responsabilidades por área. |
+| TB2 | 03/12/2026 | Gomez Hurtado, Miguel Angel | Consolidó evidencias de desarrollo de backend, web administrativa, móvil y Edge en 6.2.3.4, y actualizó su Student Outcome para TB2. |
+| TB2 | 04/12/2026 | Equipo HydroLink | Registró el resultado de las pruebas manuales y el cierre de las verificaciones eléctricas. Actualizó las conclusiones, el índice, la evidencia del video del producto, los anexos de entrega y la colaboración del Sprint 3. |
 
 
 ## Project Report Collaboration Insights
@@ -304,14 +310,23 @@ En AV2 (del **10 de octubre al 15 de noviembre de 2026**), el equipo actualizó 
       - [6.2.3.7. Services Documentation Evidence for Sprint Review](#6237-services-documentation-evidence-for-sprint-review)
       - [6.2.3.8. Software Deployment Evidence for Sprint Review](#6238-software-deployment-evidence-for-sprint-review)
       - [6.2.3.9. Team Collaboration Insights during Sprint](#6239-team-collaboration-insights-during-sprint)
+  - [6.3. Validation Interviews](#63-validation-interviews)
+    - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
+    - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
+    - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
+  - [6.4. Video About-the-Product](#64-video-about-the-product)
 - [Conclusiones](#conclusiones)
   - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+- [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
-  - [About the Product](#about-the-product)
-  - [Final Project Keynote](#final-project-keynote)
-  - [Final Project Individual Member Performance Report (by Team Leader)](#final-project-individual-member-performance-report-by-team-leader)
-  - [Archivos complementarios (.zip)](#archivos-complementarios-zip)
+  - [Anexo A. About the Team](#anexo-a-about-the-team)
+  - [Anexo B. Acceso a los productos digitales](#anexo-b-acceso-a-los-productos-digitales)
+  - [Anexo C. About the Product](#anexo-c-about-the-product)
+  - [Anexo D. Final Project Keynote](#anexo-d-final-project-keynote)
+  - [Anexo E. Final Project Individual Member Performance Report (by Team Leader)](#anexo-e-final-project-individual-member-performance-report-by-team-leader)
+  - [Anexo F. Archivos complementarios (.zip)](#anexo-f-archivos-complementarios-zip)
+  - [Anexo G. Videos de Exposiciones](#anexo-g-videos-de-exposiciones)
 ## Student Outcome
 
 **ABET – EAC - Student Outcome 5.** La capacidad de funcionar efectivamente en un equipo cuyos miembros juntos proporcionan liderazgo, crean un entorno de colaboración e inclusivo, establecen objetivos, planifican tareas y cumplen objetivos.
@@ -4605,7 +4620,7 @@ pendiente_mV_por_pH = (V_4.003 - V_6.864) / (6.864 - 4.003)
 pH = 4.003 + (V_4.003 - V_entrada) / pendiente_mV_por_pH
 ```
 
-Estos coeficientes se obtuvieron cuando se utilizaba GPIO34 y se conservaron después de cambiar a GPIO35. Los nombres internos `PH_ACID_D34_MV` y `PH_NEUTRAL_D34_MV` preservan esa procedencia; no indican que el firmware siga leyendo GPIO34. La nueva entrada, el cableado y la alimentación requieren corroboración con buffers. No hay una compensación térmica de pH implementada por el solo hecho de registrar DS18B20. Wokwi utiliza un modelo independiente de potenciómetro para representar 0–14, sin aplicar la fórmula física al sensor virtual.
+Estos coeficientes se obtuvieron cuando se utilizaba GPIO34 y se conservaron después de cambiar a GPIO35. Los nombres internos `PH_ACID_D34_MV` y `PH_NEUTRAL_D34_MV` preservan esa procedencia; no indican que el firmware siga leyendo GPIO34. El equipo confirmó que las verificaciones derivadas del cambio eléctrico quedaron resueltas. El sensor DS18B20 registra la temperatura; el firmware no aplica compensación térmica al cálculo del pH. Wokwi utiliza un modelo independiente de potenciómetro para representar 0–14, sin aplicar la fórmula física al sensor virtual.
 
 Una lectura no finita o fuera de rango se rechaza, no se recorta a 0 o 14 para aparentar validez. El diagnóstico informa `ADC`, milivoltios, dispersión del conjunto recortado, temperatura, estado de LED, WiFi, identidad y versión aplicada. La dispersión en milivoltios y la variación entre lecturas no equivalen a exactitud instrumental certificada.
 
@@ -4625,9 +4640,9 @@ Las cadenas de configuración no se imprimen ni se incluyen como secretos en el 
 
 Edge almacena temporalmente las entregas aceptadas en SQLite y reintenta hacia el backend con identificadores estables. El historial permanente corresponde a las bases del backend. En el despliegue virtual con disco efímero, reiniciar Edge puede perder su cola local; no se garantiza entrega infinita ni ausencia total de pérdidas en cualquier interrupción.
 
-Permanecen pendientes la revalidación de la calibración tras cambios eléctricos, la verificación de alimentación bajo carga y el ajuste mecánico/torque de la válvula. No se implementaron bomba dosificadora, enfriamiento físico ni sensor de caudal. Las pruebas integrales acreditan intercambio de datos y decisiones del proceso, no aptitud sanitaria del agua ni dosis químicas controladas.
+No se implementaron bomba dosificadora, enfriamiento físico ni sensor de caudal. Las pruebas integrales acreditan el intercambio de datos y las decisiones del proceso en el montaje académico, no la aptitud sanitaria del agua, la dosificación química ni el desempeño mecánico fuera de las condiciones ensayadas.
 
-**Prueba manual de aceptación para Sprint 3 (pendiente de ejecución física).** Usar las mismas revisiones de backend, móvil, Edge y firmware; probar en seco, con la varilla desacoplada antes de verificar el montaje. Registrar fecha, revisiones, duración medida y evidencia del servo:
+**Pruebas manuales de aceptación del Sprint 3.** El resultado de las pruebas ejecutadas se registra en [Testing Suite Evidence](#6235-testing-suite-evidence-for-sprint-review). La siguiente matriz resume el comportamiento esperado de los escenarios de aceptación:
 
 | Caso | Resultado esperado |
 | --- | --- |
@@ -6451,6 +6466,8 @@ Los cambios de código están integrados en `develop`. Sus verificaciones se reg
 
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review
 
+**Validación manual del Sprint 3: completada.** Héctor Ríos ejecutó las pruebas manuales del incremento y reportó funcionamiento correcto. Las [capturas de ejecución](#6236-execution-evidence-for-sprint-review) muestran la configuración de apertura a 30 segundos y, en el historial, el vencimiento del plazo y la confirmación de cierre del firmware. La [matriz de aceptación del prototipo](#564-configuración-memoria-y-límites-pendientes) documenta los resultados esperados de los escenarios. Las verificaciones asociadas al cambio eléctrico quedaron resueltas. La confirmación del firmware no acredita medición de caudal.
+
 **Estado de actualización: sin cambios en los flujos de autenticación, primer acceso e identidad del dispositivo.** La suite Maven del backend finalizó con `BUILD SUCCESS`. Las 16 pruebas de integración de Human IAM se ejecutaron por separado con PostgreSQL y terminaron sin fallos ni omisiones.
 
 ![Resumen de módulos y resultado de la suite Maven](assets/testing-sprint-2/02-resultado-suite.jpg)
@@ -6529,6 +6546,16 @@ Los cambios de código están integrados en `develop`. Sus verificaciones se reg
 *Landing Page publicada en GitHub Pages.*
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3, el equipo coordinó el cierre de HydroGuard entre la web administrativa, el móvil del Operario, los servicios backend, Edge y ESP32. El [tablero del Sprint 3](#6233-sprint-backlog-3) registra **14 tareas cerradas y 81 horas estimadas**. La [matriz LACX](#6232-aspect-leaders-and-collaborators) distingue los responsables de coordinación de quienes colaboraron en cada área.
+
+| Frente | Coordinación y evidencia |
+|:--|:--|
+| Configuración web | Andrea documentó el alcance de la edición de grupos y reservorios; Héctor integró el flujo web con la API y Sebastián figura en el tablero como responsable de la verificación de persistencia y relaciones (S3-03 y S3-04). |
+| Liberación, emergencia y alertas | Héctor coordinó los cambios de móvil, backend y firmware. El tablero registra el apoyo de Miguel en temporización y transporte, de Sebastián en la verificación del bloqueo, y de Leonardo en el seguimiento de alertas y recuperación (S3-07 a S3-12). |
+| Revisión y documentación | Miguel consolidó las evidencias de los repositorios técnicos; Sebastián documentó la matriz LACX; Andrea actualizó las tareas y su evidencia en Trello; Héctor registró la validación manual, el prototipo y la entrevista textil. |
+
+**Historial de colaboración en el informe.** Se revisaron **21 commits no merge** integrados en `report/develop`, desde el cierre de AV2 (`a0e2d6b`, excluido) hasta `4f9f44f` inclusive, con fechas del 30 de noviembre al 4 de diciembre de 2026: Héctor (9), Andrea (6, unificando sus dos nombres de autor en Git), Miguel (5) y Sebastián (1). El conteo incluye una reversión y mide actividad documental, no esfuerzo ni aportes en otros repositorios. Las contribuciones técnicas se contrastan en [Development Evidence](#6234-development-evidence-for-sprint-review).
 
 ### 6.3. Validation Interviews
 
@@ -6891,19 +6918,29 @@ Se aplicó la [evaluación heurística de Nielsen](https://www.nngroup.com/artic
 Corregir primero la representación de datos atrasados o inválidos (H02 y H01), porque ambos pueden afectar una decisión de monitoreo. Resolver después el acceso a la aplicación móvil (H03), la validación de la política de puerta (H10), el banner de sincronización (H06), las barreras de accesibilidad (H05 y H08), la persistencia del idioma (H04) y la recuperación del video del equipo (H09).
 
 
+### 6.4. Video About-the-Product
+
+El video presenta el recorrido por la web administrativa, la aplicación móvil del Operario y el prototipo físico de HydroGuard.
+
+Ver en Microsoft Stream (SharePoint):https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQAG_N-7vvhqR6FDT2qA1-1EAYiSJL3G2LMSRlQWmC8-usg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=49BnSZ
+
+ Ver en YouTube: https://www.youtube.com/watch?v=_bPGl8n0KaQ
+
+![Captura del video About the Product: vínculos operativos del Operario en la aplicación administrativa](assets/video-about-the-product.jpg)
+
+*La web muestra el grupo, el perfil y la asignación activa entre el reservorio y el dispositivo.*
+
 # Conclusiones
 
 ## Conclusiones y recomendaciones
 
-* **Resultados frente al Problem Statement:** AV2 amplió la demostración web con Mock API del Sprint 1. HydroGuard cuenta con servicios Spring Boot con persistencia en PostgreSQL, una aplicación Flutter para el Operario y un componente Edge que conecta el prototipo con el backend. El incremento permite demostrar cómo se centralizan las lecturas y se registran las decisiones de configuración, tratamiento y liberación. La evidencia disponible no demuestra aún una reducción de tiempos o errores en condiciones reales de trabajo.
+**Conclusiones.** HydroGuard pasó de una web con Mock API en el Sprint 1 a una solución integrada en el Sprint 2: el ESP32 envía lecturas a través de Edge, el backend las conserva en PostgreSQL y las aplicaciones las presentan al Administrador y al Operario. En el Sprint 3 se incorporaron la apertura temporizada de 30 a 300 segundos, el cierre anticipado en modo manual, el bloqueo de emergencia y las alertas por desviación. El responsable de la validación reportó funcionamiento correcto en las [pruebas manuales del incremento](#6235-testing-suite-evidence-for-sprint-review).
 
-* **Contrastación preliminar de Assumptions:** Las entrevistas de descubrimiento respaldan la necesidad de medir, corregir y liberar el agua y sugieren preferencias distintas por segmento. Las sesiones de validación ya registradas en 6.3.2 aportan evidencia parcial; la síntesis final debe sustentarse en las fichas y grabaciones completas. La auditoría de IceTrack documentada en 6.3.3 no acredita una evaluación de HydroGuard.
+Las entrevistas de descubrimiento respaldan la necesidad de centralizar las mediciones y facilitar las decisiones de tratamiento y liberación. Las sesiones de validación registradas y las pruebas técnicas aportan evidencia inicial para H-01 a H-04, pero no demuestran todavía una reducción de tiempos o errores en una planta real. La auditoría de IceTrack corresponde a otro proyecto y no sustituye una evaluación de HydroGuard.
 
-* **Estado de Hypotheses Statements y Criterios de Éxito:** H-01 a H-04 cuentan con evidencia técnica inicial: perfiles y configuraciones aplicables, consulta de telemetría y estado, seguimiento de ciclos y restricciones para la liberación. Las pruebas del Sprint 2 incluyen una corrida separada de 16 casos de integración de IAM con PostgreSQL, sin fallos ni omisiones. US-41 permite corregir datos descriptivos sin alterar vínculos, y US-06, US-15 y US-20 explican bloqueos al Operario sin trasladar la autorización al cliente. Estos resultados respaldan el comportamiento del software en los casos probados; las hipótesis de valor y uso todavía deben contrastarse con usuarios y sus criterios de éxito.
+El montaje académico demuestra la adquisición de pH y temperatura, la representación de la corrección mediante un LED y la actuación del servo. No mide caudal, no dosifica productos y no acredita por sí solo la aptitud sanitaria del agua.
 
-* **Evolución técnica, despliegue y límites del prototipo:** Se documentaron la Landing Page publicada en GitHub Pages, la web administrativa en Vercel, el backend y Gateway en Render con PostgreSQL en Supabase, y una instancia Edge independiente para Wokwi. Estas evidencias muestran las versiones observadas, pero no acreditan que todo el flujo esté verificado en el mismo entorno ni que la app móvil se haya distribuido en tienda. En el montaje académico, el ESP32 adquiere las lecturas, el LED representa la corrección manual y el servo representa la apertura. Esto no demuestra dosificación automática, caudal controlado ni aptitud sanitaria del agua.
-
-* **Cierre del incremento:** Sprint 3 incorpora apertura temporizada, cierre manual anticipado, bloqueo de emergencia y alertas de calidad. La integración automatizada no reemplaza el recorrido físico ni la verificación de las versiones desplegadas. Conservar como pendientes de evidencia la calibración tras los cambios eléctricos, la alimentación bajo carga y el comportamiento mecánico, sin afirmar precisión instrumental ni cierre físico solo a partir de un ACK.
+**Recomendaciones.** Completar la validación hidropónica y comparar ambos segmentos antes de extraer conclusiones sobre adopción. Conservar la fecha, revisión y entorno que corresponden a cada recorrido presentado. Si el prototipo se lleva a una operación real, incorporar una verificación independiente de la posición de la válvula y del caudal.
 
 # Video About-the-Team
 
@@ -6965,7 +7002,7 @@ World Wide Web Consortium. (2024). *Web Content Accessibility Guidelines (WCAG) 
 
 # Anexos
 
-## About the Team
+## Anexo A. About the Team
 
 El video presenta al equipo HydroLink y a los integrantes que participaron en el desarrollo de HydroGuard.
 
@@ -6975,7 +7012,9 @@ El video presenta al equipo HydroLink y a los integrantes que participaron en el
 
 **Video en Microsoft Stream:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQCAUgi__edOSbdU8mg5Q-6iAe-wIHZhHBXoWMw9BAE6Tj4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=6gJmsS
 
-## Acceso a los productos digitales
+<div style="break-before: page; page-break-before: always;"></div>
+
+## Anexo B. Acceso a los productos digitales
 
 - Landing Page de HydroGuard: https://1asi0572-2620-8740-iot.github.io/LandingPage/
 - Aplicación web administrativa: https://hydroguard-admin-web-frontend.vercel.app/
@@ -6983,10 +7022,35 @@ El video presenta al equipo HydroLink y a los integrantes que participaron en el
 - Repositorio del backend: https://github.com/1ASI0572-2620-8740-IOT/hydroguard_backend
 - Repositorio del servicio Edge: https://github.com/1ASI0572-2620-8740-IOT/hydroguard-edge-service
 
-## About the Product
+<div style="break-before: page; page-break-before: always;"></div>
 
-El video presenta un recorrido por la aplicación administrativa web, la aplicación móvil del Operario y la demostración del prototipo físico de HydroGuard.
+## Anexo C. About the Product
+
+En [6.4. Video About-the-Product](#64-video-about-the-product) se encuentran la captura y los accesos a la grabación.
+
+<div style="break-before: page; page-break-before: always;"></div>
+
+## Anexo D. Final Project Keynote
+
+https://www.canva.com/d/oFGgBvjDklW6BRz. Resume el problema, la solución, la arquitectura, los tres sprints y las evidencias de despliegue antes de la demostración física.
+
+<div style="break-before: page; page-break-before: always;"></div>
+
+## Anexo E. Final Project Individual Member Performance Report (by Team Leader)
+
+(https://docs.google.com/document/d/15DzfNmk4_WD0VXMQ9t-jdZyqqNvWsCWvmtPaHHOoA6M/edit?tab=t.0
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 
-**Video:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQAG_N-7vvhqR6FDT2qA1-1EAYiSJL3G2LMSRlQWmC8-usg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=49BnSZ
+<div style="break-before: page; page-break-before: always;"></div>
+
+## Anexo F. Videos de Exposiciones
+
+| Entrega | Exposición | Grabación en Microsoft Stream o Clipchamp |
+|:--|:--|:--|
+| AV1 | Avance 1 del proyecto HydroGuard | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQA38ADAFs1YTaKo62vv-2ntAevfTGMMKo9R6aeal7OqssQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=woLxJH |
+| TB1 | Revisión del Sprint 1 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQCRcHXHQynQTrWHg4C_EpZzAbeSlwNTRPhP81lrJf9musQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=3dKV9c |
+| AV2 | Revisión del Sprint 2 | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c540_upc_edu_pe/IQBLK6cfMP4uQ6KWq6FAn-9UAUZ6q3_jm-_cFCUHPa7eijw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=EBDD9V |
+| TB2 | Release Review y demostración final | Pendiente de enlazar |
 
