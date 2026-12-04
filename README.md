@@ -136,6 +136,18 @@ En AV2 (del **10 de octubre al 15 de noviembre de 2026**), el equipo actualizó 
 
 *Figura: analíticas generales de GitHub Contributors en el repositorio `report` (del 29 de agosto al 7 de noviembre de 2026).*
 
+### TB2 — Project Report Collaboration Insights
+
+En el cierre de TB2, el equipo consolidó la documentación del Sprint 3, las evidencias de desarrollo y pruebas, las entrevistas y los anexos. El detalle de contribuciones por área y el conteo de commits revisados en `develop` se presentan en [Team Collaboration Insights del Sprint 3](#6239-team-collaboration-insights-during-sprint).
+
+La captura de [Pulse](https://github.com/1ASI0572-2620-8740-IOT/report/pulse), consultada el 4 de diciembre de 2026, muestra **6 pull requests fusionados por 2 personas** en el periodo del 27 de noviembre al 4 de diciembre. Pulse también mostraba ausencia de commits en la rama principal durante esa semana; esta vista se tomó antes de actualizar `main` y no describe la actividad de `develop`.
+
+![Pulse del repositorio report durante el cierre de TB2](assets/github-pulse-tb2.png)
+
+La vista [Contributors](https://github.com/1ASI0572-2620-8740-IOT/report/graphs/contributors) muestra las contribuciones semanales a `main`, sin commits de merge, y se capturó antes de la actualización de esa rama. Sus cifras y periodo no son directamente comparables con el conteo del Sprint 3 obtenido de `develop`.
+
+![Gráfica de colaboradores del repositorio report antes de actualizar main](assets/github-contributors-tb2.png)
+
 ## Tabla de Contenidos
 
 - [Registro de Versiones del Informe](#registro-de-versiones-del-informe)
@@ -143,6 +155,7 @@ En AV2 (del **10 de octubre al 15 de noviembre de 2026**), el equipo actualizó 
   - [AV1 — Project Report Collaboration Insights](#av1--project-report-collaboration-insights)
   - [TB1 — Project Report Collaboration Insights](#tb1--project-report-collaboration-insights)
   - [AV2 — Project Report Collaboration Insights](#av2--project-report-collaboration-insights)
+  - [TB2 — Project Report Collaboration Insights](#tb2--project-report-collaboration-insights)
 - [Student Outcome](#student-outcome)
 - [Capítulo I: Introducción](#capítulo-i-introducción)
   - [1.1. Startup Profile](#11-startup-profile)
@@ -6350,6 +6363,8 @@ Durante el Sprint 3, HydroLink consolidó el formulario de contacto, la edición
 | Transversal | Seguimiento y entrega | S3-14 | Organización del tablero y revisión | Ordenamiento del Sprint 3 y referencias de versiones, pruebas y despliegues. [Informe](https://github.com/1ASI0572-2620-8740-IOT/report/blob/develop/README.md). | 6 | Miguel Gómez | Done |
 
 **Responsables:** las asignaciones de seguimiento se distribuyen entre los integrantes de HydroLink según la matriz LACX del Sprint 3. Los commits vinculados identifican la autoría técnica cuando corresponda. La implementación backend de edición descriptiva (T-94) pertenece al Sprint 2 y no se contabiliza de nuevo aquí.
+
+**Trazabilidad de tareas compartidas:** cada pareja identifica una tarea de implementación y otra de verificación para las historias indicadas en ambas filas: S3-05/S3-06 cubren US-11, US-12, US-26 y US-33; S3-07/S3-08 cubren US-09, US-19, US-20 y TS-07; S3-09/S3-10 cubren US-21 y TS-08; y S3-11/S3-12 cubren US-22 y US-32. Las actividades son compartidas por varias historias: no representan tareas independientes adicionales y sus horas se contabilizan una sola vez.
 
 #### 6.2.3.4. Development Evidence for Sprint Review
 
