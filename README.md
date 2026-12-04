@@ -6313,7 +6313,11 @@ Durante el Sprint 3, HydroLink consolidó el formulario de contacto, la edición
 
 **Sprint Backlog:** 14 Engineering Tasks, **81 horas estimadas**. Se consigna `Done` como estado de cierre solicitado para las tareas; los resultados de pruebas y despliegue se documentan en sus secciones correspondientes.
 
-**Evidencia del Task Board — Sprint 3:** [tablero oficial HydroGuard](https://trello.com/b/hYms6KCx/hydroguard). La captura compartida por el equipo documenta la lista de 14 tarjetas del Sprint 3 en `Done`; corresponde al estado del tablero anterior a la incorporación de la lista histórica del Sprint 2. La imagen se adjuntará en el repositorio una vez esté disponible como archivo versionado.
+**Captura del tablero oficial — Sprint 3:**
+
+![Trello oficial HydroGuard: Sprint 3, 14 tarjetas en Done junto al Sprint 1 y Product Backlog](assets/development-sprint-3/trello-sprint3-oficial.png)
+
+*Captura del tablero oficial con las 14 tareas de Sprint 3 en `Done`, antes de incorporar la lista histórica del Sprint 2. [Abrir tablero oficial](https://trello.com/b/hYms6KCx/hydroguard).*
 
 | **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description / evidencia** | **Estimation (Hours)** | **Assigned To** | **Status** |
 |:--|:--|:--|:--|:--|--:|:--|:--|
