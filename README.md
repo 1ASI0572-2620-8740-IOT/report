@@ -6315,9 +6315,7 @@ Durante el Sprint 3, HydroLink consolidó el formulario de contacto, la edición
 
 **Captura del tablero oficial — Sprint 3:**
 
-![Trello oficial HydroGuard: Sprint 3, 14 tarjetas en Done junto al Sprint 1 y Product Backlog](assets/development-sprint-3/trello-sprint3-oficial.png)
-
-*Captura del tablero oficial con las 14 tareas de Sprint 3 en `Done`, antes de incorporar la lista histórica del Sprint 2. [Abrir tablero oficial](https://trello.com/b/hYms6KCx/hydroguard).*
+![Trello oficial HydroGuard: Sprint 3 Done (14), Sprint 2 Done (66), Sprint 1 y Product Backlog](assets/development-sprint-3/trello-sprint3-oficial.png)
 
 | **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description / evidencia** | **Estimation (Hours)** | **Assigned To** | **Status** |
 |:--|:--|:--|:--|:--|--:|:--|:--|
