@@ -6684,7 +6684,7 @@ Las grabaciones se publicarán mediante Microsoft Stream o Clipchamp, según las
 | EV-T02 | Industria textil | Oscar Antayhua Castillo | 14/11/2026 | 00:00 | 04:58 | Realizada |
 | EV-T03 | Industria textil | Gabriel Gordon | 2/12/2026 | 00:00 | 04:55 | Realizada |
 | EV-H01 | Producción hidropónica | Diego Alonso | 14/11/2026 | 0:00 | 3:30 | Realizada |
-| EV-H02 | Producción hidropónica | Pendiente | Pendiente | Pendiente | Pendiente | Por realizar |
+| EV-H02 | Producción hidropónica | Carlos Mendoza Cárdenas | 02/12/2026 | 00:00 | 09:00 | Realizada |
 | EV-H03 | Producción hidropónica | Pendiente | Pendiente | Pendiente | Pendiente | Por realizar |
 
 **Entrevistas del Segmento Objetivo 1: Industria Textil**
@@ -6805,18 +6805,28 @@ Los intervalos corresponden al resumen de la grabación individual proporcionado
 
 | Campo | Información |
 |:--|:--|
-| Nombre y apellidos | Pendiente de registrar |
-| Edad | Pendiente |
-| Distrito | Pendiente |
-| Ocupación o relación con la hidroponía | Pendiente |
-| Fecha de entrevista | Pendiente |
-| URL del video (Microsoft Stream/Clipchamp) | Pendiente |
-| Inicio de la entrevista en el video | Pendiente (hh:mm:ss) |
-| Duración | Pendiente (hh:mm:ss) |
+| Nombre y apellidos | Carlos Mendoza Cárdenas |
+| Edad | 26 años |
+| Distrito | La Perla |
+| Entrevistador | Rodriguez Macedo, Sebastian |
+| Ocupación o relación con la hidroponía | Supervisor de planta hidropónica, vinculado a la supervisión de la solución nutritiva y las condiciones del agua antes del riego. |
+| Fecha de entrevista | 02/12/2026 |
+| URL del video (Microsoft Stream/Clipchamp) | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202310199_upc_edu_pe/IQBNnW106DeZTriPB5zmrhURAco969n-IiJuoWAr_OTtkFQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=AcNYRY |
+| Inicio de la entrevista en el video individual | 00:00 |
+| Duración | 09:00 |
 
-**Captura de la entrevista:** Pendiente de insertar.
+**Captura de la entrevista:**
 
-**Resumen descriptivo:** Pendiente de redactar después de la entrevista, incluyendo la comprensión de la configuración, la facilidad de navegación y las sugerencias recibidas.
+![Carlos Mendoza Cárdenas durante la entrevista de validación de HydroGuard](assets/validation-interviews/validation-interviews-hidroponico.png)
+
+**Resumen descriptivo:** Carlos Mendoza Cárdenas, supervisor de planta hidropónica de 26 años, revisó la Landing Page y la aplicación web y observó el prototipo físico de HydroGuard. Relacionó la propuesta con la necesidad de verificar la solución nutritiva antes del riego, reducir las mediciones manuales y detectar desviaciones que podrían afectar los cultivos.
+
+- **Landing Page (00:00–02:10):** indicó que el mensaje principal se entiende rápidamente: el sistema mide las condiciones del agua y alerta cuando algún parámetro sale del rango configurado antes del riego. Consideró relevante esta propuesta porque un desajuste puede comprometer la cosecha. Sugirió incorporar una fotografía real o un esquema sencillo que muestre cómo se instala el equipo en los tanques de solución nutritiva.
+- **Aplicación web (02:10–06:40):** encontró fácil consultar el pH y la temperatura, pues los valores se presentan grandes y claros en la pantalla principal, sin recorrer varios menús. Valoró los colores e indicadores visuales para reconocer con rapidez el estado del agua durante la jornada. Consideró intuitiva la configuración de límites mínimos y máximos, y destacó que estos deben adaptarse a cultivos como lechuga, tomate o fresa; propuso incorporar perfiles preconfigurados por cultivo para simplificar la configuración inicial. Respecto de las alertas, señaló que las indicaciones correctivas ayudan a comprender qué hacer, y recomendó instrucciones prácticas que recuerden revisar la calibración del sensor y dosificar gradualmente el regulador de pH.
+- **Prototipo físico (06:49–08:00):** consideró muy útil automatizar la medición del pH y la temperatura, dado que las revisiones con un medidor portátil consumen tiempo, dependen de que el personal recuerde realizarlas y pueden estar sujetas a errores humanos. Estimó que el monitoreo automático ayudaría a mantener condiciones favorables para la absorción de nutrientes, prevenir el estrés térmico en las raíces y reducir pérdidas de producción. Interpretó el control de la válvula como una barrera de seguridad previa al riego, al permitir liberar el agua cuando cumple las condiciones configuradas.
+- **Utilidad y mejoras (08:10–08:58):** estimó que HydroGuard facilitaría la supervisión del riego y reduciría la carga de verificación manual. Recomendó una anulación manual de emergencia para abrir o cerrar la válvula desde la aplicación o mediante un control físico ante fallas de Wi-Fi o descalibración de sensores; incorporar medición de conductividad eléctrica (CE/TDS) para supervisar la concentración de nutrientes; y proteger la carcasa y las conexiones frente a la humedad constante y las salpicaduras del invernadero.
+
+Los intervalos corresponden al resumen proporcionado de la grabación individual, cuya duración total es de nueve minutos. Las opiniones y los beneficios esperados reflejan la percepción del participante durante la sesión; no constituyen una validación técnica independiente de la precisión de los sensores ni de la actuación física de la válvula.
 
 **Entrevista EV-H03**
 
