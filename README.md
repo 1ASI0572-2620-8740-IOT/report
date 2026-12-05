@@ -6844,7 +6844,7 @@ Los intervalos corresponden al resumen proporcionado de la grabación individual
 | Segmento objetivo | Producción hidropónica |
 | Ocupación o relación con la hidroponía | Propietario y operario de un emprendimiento hidropónico que cultiva lechuga y albahaca con un sistema NFT. |
 | Fecha de entrevista | 04/12/2026 |
-| URL del video (Microsoft Stream/Clipchamp) | Por registrar |
+| URL del video (Microsoft Stream/Clipchamp) | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202319949_upc_edu_pe/IQDecEaMVubdQ7bhkytfYVuYAUQyuJlD4mbgoM4ThUWvLLQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=QnCLLJ |
 | Inicio de la sesión en el video individual | 00:00 |
 | Duración | 11:35 |
 
