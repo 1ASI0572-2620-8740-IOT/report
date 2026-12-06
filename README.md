@@ -11,7 +11,7 @@
     <br> <br>
     Curso: 1ASI0572 - Desarrollo de Soluciones IoT
     <br> <br>
-    Sección: 8740
+    NRC: 8740
     <br> <br>
     Profesor: David Carlos Vera Olivera
     <br> <br>
@@ -37,7 +37,7 @@
 
 </div>
 
-<div align="center"> Septiembre 2026 </div>
+<div align="center"> Diciembre 2026 </div>
 
 
 
